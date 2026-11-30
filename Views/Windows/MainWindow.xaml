@@ -381,11 +381,8 @@
         </Grid>
 
         <!-- Centr панель главного окна-->
-        <Grid x:Name="TabArea" Background="LightGreen" Width="Auto" Height="Auto">
+        <Grid x:Name="TabArea" Background="LightGreen" Width="Auto" Height="Auto">            
             
-                <StackPanel Width="Auto"
-			Orientation="Vertical">
-
 				<DataGrid ItemsSource="{Binding CalcBookings}" 
 						  SelectedItem="{Binding SelectedBookingOperation, Mode=TwoWay}"
 						  AutoGenerateColumns="False"
@@ -393,8 +390,7 @@
 						  VerticalAlignment="Stretch"
 						  GridLinesVisibility="All"
 						  CanUserAddRows="False"
-						  IsReadOnly="True"
-						  Height="400">
+						  IsReadOnly="True">
                         <DataGrid.Columns>
 						    <DataGridTextColumn Header="ID" Binding="{Binding CalcBookingDataID}" Width="50"/>
                             <DataGridTextColumn Header="Санаторий" Binding="{Binding CurrentSanatorium.SanatoriumName}" Width="150"/>
@@ -406,9 +402,7 @@
                         <DataGridTextColumn Header="Тариф" Binding="{Binding CurrentTarifCategory.TarifCategoryName}" Width="150"/>
                             <DataGridTextColumn Header="Стоимость путевки" Binding="{Binding TotalBookingSum}" Width="150"/>                            
                     </DataGrid.Columns>
-                    </DataGrid>
-                </StackPanel>
-            
+                    </DataGrid>           
         </Grid>
     </DockPanel>
 </Window>

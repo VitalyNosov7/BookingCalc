@@ -179,14 +179,93 @@ namespace BookingCalc.ViewModels
 			set { _currentSanatorium = value; }
 		}
 
-		#endregion САНАТОРИЙ
+        // Загрузка списка санаториев из базы данных
+        private RelayCommand? _loadingSanatoriumListFromDatabaseCommand;
+        public RelayCommand LoadingSanatoriumListFromDatabaseCommand
+        {
+            get
+            {
+                return _loadingSanatoriumListFromDatabaseCommand ??
+                  (_loadingSanatoriumListFromDatabaseCommand = new RelayCommand(obj =>
+                  {
+                      SanatoriumList.Clear();
+                      RoomCategoryList.Clear();
+                      AccommodationTypeList.Clear();
+                      TarifCategoryList.Clear();
+                      LoadSanatoriumList();
+                  }));
+            }
+        }
 
-		// ================================================================================
 
-		#region КАТЕГОРИЯ НОМЕРА
+        /// <summary>Загрузка списка санаториев</summary>
+        private void LoadSanatoriumList()
+        {
 
-		/// <summary>Весь список категорий номера из базы данных</summary>
-		private List<RoomCategory> _roomCategoryFullList = new List<RoomCategory>();
+            // Загрузка списка санаториев из базы данных.
+            using (ApplicationContext db = new ApplicationContext())
+            {
+                var sanatoriums = db.Sanatoriums.ToList();
+                //	SanatoriumList.Clear();
+                foreach (Sanatorium sanatorium in sanatoriums)
+                {
+                    SanatoriumList.Add(sanatorium);
+                }
+            }
+        }
+
+        //// Получение данных о санаториях из базы данных
+        //private RelayCommand? extractDataSanatoriumFromDBCommand;
+        //// Получение данных о санаториях из базы данных
+        //public RelayCommand ExtractDataSanatoriumFromDBCommand
+        //{
+        //    get
+        //    {
+        //        return extractDataSanatoriumFromDBCommand ??
+        //          (extractDataSanatoriumFromDBCommand = new RelayCommand(obj =>
+        //          {
+        //              using (ApplicationContext db = new ApplicationContext())
+        //              {
+        //                  List<Sanatorium> listSanatoriums = db.Sanatoriums.ToList();
+        //                  SanatoriumList.Clear();
+        //                  foreach (Sanatorium sanatorium in listSanatoriums)
+        //                  {
+        //                      Sanatorium? foundSanatorium = db.Sanatoriums.Find(sanatorium.SanatoriumID);
+        //                      if (foundSanatorium != null)
+        //                      {
+        //                          Sanatorium createdNewSanatorium = new Sanatorium
+        //                          {
+        //                              SanatoriumID = foundSanatorium.SanatoriumID,
+        //                              SanatoriumName = foundSanatorium.SanatoriumName,
+        //                              EmailSanatorium = foundSanatorium.EmailSanatorium
+        //                          };
+
+        //                          SanatoriumList.Add(createdNewSanatorium);
+        //                      }
+        //                      else
+        //                      {
+        //                          MessageBox.Show("Данные о санатории не найдены в базе данных!");
+        //                          return;
+        //                      }
+
+        //                  }
+
+        //                  SelectedSanatorium = null!;
+        //                  ClearPropertyPriceBooking();
+        //              }
+
+        //          }));
+        //    }
+        //}
+
+        #endregion САНАТОРИЙ
+
+        // ================================================================================
+
+        #region КАТЕГОРИЯ НОМЕРА
+
+        /// <summary>Весь список категорий номера из базы данных</summary>
+        private List<RoomCategory> _roomCategoryFullList = new List<RoomCategory>();
 		/// <summary>Весь список категорий номера из базы данных</summary>
 		private List<RoomCategory> RoomCategoryFullList
 		{
@@ -255,14 +334,29 @@ namespace BookingCalc.ViewModels
 			get { return _currentRoomCategory; }
 			set => Set(ref _currentRoomCategory, value);
 		}
-		#endregion КАТЕГОРИЯ НОМЕРА
 
-		// ================================================================================
+        // Загрузка списка категорий номеров из базы данных
+        private RelayCommand? _loadingRoomCategoryListFromDatabaseCommand;
+        public RelayCommand LoadingRoomCategoryListFromDatabaseCommand
+        {
+            get
+            {
+                return _loadingRoomCategoryListFromDatabaseCommand ??
+                  (_loadingRoomCategoryListFromDatabaseCommand = new RelayCommand(obj =>
+                  {
+                      LoadRoomCategoryFullList();
+                      LoadRoomCategoryList();
+                  }));
+            }
+        }
+        #endregion КАТЕГОРИЯ НОМЕРА
 
-		#region ВИД РАЗМЕЩЕНИЯ
+        // ================================================================================
 
-		/// <summary>Весь список вида размещения из базы данных</summary>
-		private List<AccommodationType> _accommodationTypeFullList = new List<AccommodationType>();
+        #region ВИД РАЗМЕЩЕНИЯ
+
+        /// <summary>Весь список вида размещения из базы данных</summary>
+        private List<AccommodationType> _accommodationTypeFullList = new List<AccommodationType>();
 		/// <summary>Весь список вида размещения из базы данных</summary>
 		private List<AccommodationType> AccommodationTypeFullList
 		{
@@ -329,14 +423,29 @@ namespace BookingCalc.ViewModels
 			else { return; }
 		}
 
-		#endregion ВИД РАЗМЕЩЕНИЯ
+        // Загрузка списка видах размещения из базы данных
+        private RelayCommand? _loadingAccommodationTypeListFromDatabaseCommand;
+        public RelayCommand LoadingAccommodationTypeListFromDatabaseCommand
+        {
+            get
+            {
+                return _loadingAccommodationTypeListFromDatabaseCommand ??
+                  (_loadingAccommodationTypeListFromDatabaseCommand = new RelayCommand(obj =>
+                  {
+                      LoadAccommodationTypeFullList();
+                      LoadAccommodationTypeList();
+                  }));
+            }
+        }
 
-		// ================================================================================
+        #endregion ВИД РАЗМЕЩЕНИЯ
 
-		#region ТАРИФ
+        // ================================================================================
 
-		/// <summary>Весь список тарифов из базы данных</summary>
-		private List<TarifCategory> _tarifCategoryFullList = new List<TarifCategory>();
+        #region ТАРИФ
+
+        /// <summary>Весь список тарифов из базы данных</summary>
+        private List<TarifCategory> _tarifCategoryFullList = new List<TarifCategory>();
 		/// <summary>Весь список тарифов из базы данных</summary>
 		private List<TarifCategory> TarifCategoryFullList
 		{
@@ -403,12 +512,43 @@ namespace BookingCalc.ViewModels
 			else { return; }
 		}
 
-		#endregion ТАРИФ
+        // Загрузка списка категория тарифа из базы данных
+        private RelayCommand? _loadingTarifCategoryListFromDatabaseCommand;
+        public RelayCommand LoadingTarifCategoryListFromDatabaseCommand
+        {
+            get
+            {
+                return _loadingTarifCategoryListFromDatabaseCommand ??
+                  (_loadingTarifCategoryListFromDatabaseCommand = new RelayCommand(obj =>
+                  {
+                      LoadTarifCategoryFullList();
+                      LoadTarifCategoryList();
+                  }));
+            }
+        }
 
-		#region ЦЕЛЕВАЯ КАТЕГОРИЯ ПРАЙСА
 
-		/// <summary>Весь список целевых категорий прайсов из базы данных</summary>
-		private List<PriceTargetCategory> _priceTargetCategoryFullList = new List<PriceTargetCategory>();
+        // Загрузка списка целевых категорий прайса из базы данных
+        private RelayCommand? _loadingPriceTargetCategoryListFromDatabaseCommand;
+        public RelayCommand LoadingPriceTargetCategoryListFromDatabaseCommand
+        {
+            get
+            {
+                return _loadingPriceTargetCategoryListFromDatabaseCommand ??
+                  (_loadingPriceTargetCategoryListFromDatabaseCommand = new RelayCommand(obj =>
+                  {
+                      LoadPriceTargetCategoryFullList();
+                      LoadPriceTargetCategoryList();
+                  }));
+            }
+        }
+
+        #endregion ТАРИФ
+
+        #region ЦЕЛЕВАЯ КАТЕГОРИЯ ПРАЙСА
+
+        /// <summary>Весь список целевых категорий прайсов из базы данных</summary>
+        private List<PriceTargetCategory> _priceTargetCategoryFullList = new List<PriceTargetCategory>();
 		/// <summary>Весь список целевых категорий прайсов из базы данных</summary>
 		private List<PriceTargetCategory> PriceTargetCategoryFullList
 		{
@@ -567,7 +707,7 @@ namespace BookingCalc.ViewModels
 						  }
 
 						  SelectedPriceBooking = null!;
-						  ExtractDataSanatoriumFromDBCommand.Execute(null!);
+						  //ExtractDataSanatoriumFromDBCommand.Execute(null!);
 						  ClearPropertyPriceBooking();
 					  }
 
@@ -575,49 +715,21 @@ namespace BookingCalc.ViewModels
 			}
 		}
 
-		// Получение данных о санаториях из базы данных
-		private RelayCommand? extractDataSanatoriumFromDBCommand;
-		// Получение данных о санаториях из базы данных
-		public RelayCommand ExtractDataSanatoriumFromDBCommand
-		{
-			get
-			{
-				return extractDataSanatoriumFromDBCommand ??
-				  (extractDataSanatoriumFromDBCommand = new RelayCommand(obj =>
-				  {
-					  using (ApplicationContext db = new ApplicationContext())
-					  {
-						  List<Sanatorium> listSanatoriums = db.Sanatoriums.ToList();
-						  SanatoriumList.Clear();
-						  foreach (Sanatorium sanatorium in listSanatoriums)
-						  {
-							  Sanatorium? foundSanatorium = db.Sanatoriums.Find(sanatorium.SanatoriumID);
-							  if (foundSanatorium != null)
-							  {
-								  Sanatorium createdNewSanatorium = new Sanatorium
-								  {
-									  SanatoriumID = foundSanatorium.SanatoriumID,
-									  SanatoriumName = foundSanatorium.SanatoriumName,
-									  EmailSanatorium = foundSanatorium.EmailSanatorium
-								  };
+        // Загрузка списков из базы данных
+        private RelayCommand? _loadingListsFromDatabaseCommand;
+        public RelayCommand LoadingListsFromDatabaseCommand
+        {
+            get
+            {
+                return _loadingListsFromDatabaseCommand ??
+                  (_loadingListsFromDatabaseCommand = new RelayCommand(obj =>
+                  {
+                      LoadingListsFromDatabase();
+                  }));
+            }
+        }
 
-								  SanatoriumList.Add(createdNewSanatorium);
-							  }
-							  else
-							  {
-								  MessageBox.Show("Данные о санатории не найдены в базе данных!");
-								  return;
-							  }
 
-						  }
-
-						  SelectedSanatorium = null!;
-						  ClearPropertyPriceBooking();
-					  }
-
-				  }));
-			}
-		}
 
 		// Добавление данных о прайсе бронирования в базу данных
 		private RelayCommand? _addPriceBookingFromDBCommand;
@@ -680,14 +792,15 @@ namespace BookingCalc.ViewModels
 
 
 
-		#endregion КОМАНДЫ\
 
-		// ================================================================================
+        #endregion КОМАНДЫ\
 
-		#region МЕТОДЫ
+        // ================================================================================
 
-		/// <summary>Очистить свойства прайса бронирования</summary>
-		private void ClearPropertyPriceBooking()
+        #region МЕТОДЫ
+
+        /// <summary>Очистить свойства прайса бронирования</summary>
+        private void ClearPropertyPriceBooking()
 		{
 			PriceBookingID = default;
 			SanatoriumID = default;
@@ -696,6 +809,7 @@ namespace BookingCalc.ViewModels
 		/// <summary>Загрузка списков из базы данных</summary>
 		private void LoadingListsFromDatabase()
 		{
+			LoadSanatoriumList(); // Загрузка всех санаториев
 			LoadRoomCategoryFullList(); // Загрузка всех категорий номеров
 			LoadAccommodationTypeFullList();  // Загрузка всех видов размещения
 			LoadTarifCategoryFullList(); // Загрузка тарифов

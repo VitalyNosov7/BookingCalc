@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:BookingCalc.Views.Windows"
         mc:Ignorable="d"
-        Title="PriceBookingWindow" Height="450" Width="1122">
+        Title="PriceBookingWindow" Height="529" Width="1122">
 	<DockPanel LastChildFill="True" Margin="5">
 
 		<Grid Name="GridBottom" DockPanel.Dock="Bottom" Background="BlanchedAlmond" Width="Auto" Height="30">
@@ -20,7 +20,7 @@
 
 		<StackPanel Orientation="Horizontal">
 
-			<Grid Width="250">
+			<Grid Width="279">
 				<StackPanel Orientation="Vertical">
 
 					<TextBlock>PriceBookingID</TextBlock>
@@ -45,12 +45,12 @@
 					<TextBlock>SanatoriumName</TextBlock>
 					<StackPanel Orientation="Horizontal">
 						<ComboBox x:Name="Sanatorium"
-												  Width="200"
-												  Margin="3,0,3,1"
-												  ItemsSource="{Binding SanatoriumList}"
-												  SelectedItem="{Binding SelectedSanatorium, UpdateSourceTrigger=PropertyChanged}"  
-												  IsTextSearchEnabled="True"                                            
-												  TextSearch.TextPath="SanatoriumName">
+									Width="200"
+									Margin="3,0,3,1"
+									ItemsSource="{Binding SanatoriumList}"
+									SelectedItem="{Binding SelectedSanatorium, UpdateSourceTrigger=PropertyChanged}"  
+									IsTextSearchEnabled="True"                                            
+									TextSearch.TextPath="SanatoriumName">
 							<!--DisplayMemberPath="Name"-->
 							<ComboBox.ItemTemplate>
 								<DataTemplate>
@@ -69,7 +69,12 @@
 								Width="30"
 								Height="20"
 								Margin="3,3,3,3"/>
-					</StackPanel>
+                        <Button Content="R"
+								Command="{Binding LoadingSanatoriumListFromDatabaseCommand}"
+								Width="30"
+								Height="20"
+								Margin="3,3,3,3"/>
+                    </StackPanel>
 
 					<!--КАТЕГОРИЯ НОМЕРА-->
 					<TextBlock>RoomCategoryName</TextBlock>
@@ -95,10 +100,15 @@
 							</ComboBox.ItemTemplate>
 						</ComboBox>
 						<Button Content="DB"
-							Command="{Binding OpenWindowsCommands.OpenRoomCategoryWindowCommand}"
-							Width="30"
-							Height="20"
-							Margin="3,3,3,3"/>
+								Command="{Binding OpenWindowsCommands.OpenRoomCategoryWindowCommand}"
+								Width="30"
+								Height="20"
+								Margin="3,3,3,3"/>
+                        <Button Content="R"
+								Command="{Binding LoadingRoomCategoryListFromDatabaseCommand}"
+								Width="30"
+								Height="20"
+								Margin="3,3,3,3"/>
 					</StackPanel>
 
 					<!--ВИД РАЗМЕЩЕНИЯ-->
@@ -125,10 +135,15 @@
 							</ComboBox.ItemTemplate>
 						</ComboBox>
 						<Button Content="DB"
-						Command="{Binding OpenWindowsCommands.OpenAccommodationTypeWindowCommand}"
-						Width="30"
-						Height="20"
-						Margin="3,3,3,3"/>
+								Command="{Binding OpenWindowsCommands.OpenAccommodationTypeWindowCommand}"
+								Width="30"
+								Height="20"
+								Margin="3,3,3,3"/>
+                        <Button Content="R"
+								Command="{Binding LoadingAccommodationTypeListFromDatabaseCommand}"
+								Width="30"
+								Height="20"
+								Margin="3,3,3,3"/>
 					</StackPanel>
 
 					<!--ТАРИФ-->
@@ -155,10 +170,15 @@
 							</ComboBox.ItemTemplate>
 						</ComboBox>
 						<Button Content="DB"
-				Command="{Binding OpenWindowsCommands.OpenTarifCategoryWindowCommand}"
-				Width="30"
-				Height="20"
-				Margin="3,3,3,3"/>
+								Command="{Binding OpenWindowsCommands.OpenTarifCategoryWindowCommand}"
+								Width="30"
+								Height="20"
+								Margin="3,3,3,3"/>
+                        <Button Content="R"
+								Command="{Binding LoadingTarifCategoryListFromDatabaseCommand}"
+								Width="30"
+								Height="20"
+								Margin="3,3,3,3"/>
 					</StackPanel>
 
 					<!--ЦЕЛЕВАЯ КАТЕГОРИЯ ПРАЙСА-->
@@ -186,6 +206,11 @@
 						</ComboBox>
 						<Button Content="DB"
 								Command="{Binding OpenWindowsCommands.OpenPriceTargetCategoryWindowCommand}"
+								Width="30"
+								Height="20"
+								Margin="3,3,3,3"/>
+                        <Button Content="R"
+								Command="{Binding LoadingPriceTargetCategoryListFromDatabaseCommand}"
 								Width="30"
 								Height="20"
 								Margin="3,3,3,3"/>
@@ -241,6 +266,19 @@
 									 SelectedDate="{Binding PriceEffectiveDate,
 									  UpdateSourceTrigger=PropertyChanged}"/>
 
+                        <TextBlock Margin="3,0,5,0" 
+									Width="150" 
+									Height="20" 
+									HorizontalAlignment="Left" 
+									VerticalAlignment="Bottom" 
+									Text="Цена бронирования"/>
+                        <TextBox   Text="{Binding PricePeriodDay, 
+								 UpdateSourceTrigger=PropertyChanged}" 														   
+								 Margin="0,0,0,0"
+								 Width="100"
+								 HorizontalAlignment="Left"
+								 IsEnabled="True"/>
+
                     </StackPanel>
 
 
@@ -248,16 +286,13 @@
 				</StackPanel>
 			</Grid>
 
-			<Grid>
-				<StackPanel Width="Auto"
-					Orientation="Vertical">
+			<Grid>				
 					<DataGrid ItemsSource="{Binding PriceBookingList}" 
 					  SelectedItem="{Binding SelectedPriceBooking, Mode=TwoWay}"
 					  AutoGenerateColumns="False"
 					  GridLinesVisibility="All"
 					  CanUserAddRows="False"
-					  IsReadOnly="True"
-					  Height="400">
+					  IsReadOnly="True" >
 						<DataGrid.Columns>
 							<DataGridTextColumn Header="PBID" Binding="{Binding PriceBookingID}" Width="50"/>
 							<DataGridTextColumn Header="Sanatorium" Binding="{Binding CurrentSanatorium.SanatoriumName}" Width="100"/>
@@ -269,8 +304,7 @@
 							<DataGridTextColumn Header="AccommodationType" Binding="{Binding CurrentAccommodationType.AccommodationTypeName}" Width="100"/>
 							<DataGridTextColumn Header="PriceTargetCategory" Binding="{Binding CurrentPriceTargetCategory.PriceTargetCategoryName}" Width="100"/>
 						</DataGrid.Columns>
-					</DataGrid>
-				</StackPanel>
+					</DataGrid>				
 			</Grid>
 		</StackPanel>
 	</DockPanel>

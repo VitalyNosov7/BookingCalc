@@ -295,7 +295,7 @@
                          x:Name="BookingParameters"
                          Margin="3">
 
-                    <StackPanel>
+                    <StackPanel Orientation="Vertical">
                         <StackPanel Orientation="Horizontal">
                             <!--ДАТА ЗАЕЗДА-->
                             <StackPanel Orientation="Vertical">
@@ -343,12 +343,7 @@
                                         HorizontalAlignment="Left" 
                                         VerticalAlignment="Bottom" 
                                         Text="До"/>
-                                <!--<TextBox   Text="{Binding NumberDaysUntilBooking, 
-												UpdateSourceTrigger=PropertyChanged}" 														   
-                                       Margin="0,0,0,0"
-                                       Width="60"
-                                       HorizontalAlignment="Left"
-                                       IsEnabled="True"/>-->
+
                                 <DatePicker Name="EndBookingDateCycle"
 								            Width="100"
                                             HorizontalAlignment="Left" 
@@ -366,25 +361,8 @@
                                              Margin="0,0,0,0"
                                              Width="60"
                                              HorizontalAlignment="Left"
-                                             IsEnabled="True"/> 
+                                             IsEnabled="True"/>
                             </StackPanel>
-
-
-                            <!--К-ВО НОЧЕЙ КОНЕЦ-->
-                            <!--<StackPanel Orientation="Vertical">
-                                <TextBlock Margin="3,0,5,0" 
-                                           Width="100" 
-                                           Height="20" 
-                                           HorizontalAlignment="Left" 
-                                           VerticalAlignment="Bottom" 
-                                           Text="К-во ночей конец"/>    
-                                <TextBox   Text="{Binding NumberDaysUntilBooking, 
-									UpdateSourceTrigger=PropertyChanged}" 														   
-                                            Margin="0,0,0,0"
-                                            Width="60"
-                                            HorizontalAlignment="Left"
-                                            IsEnabled="True"/>
-                            </StackPanel>-->
 
                         </StackPanel>
 

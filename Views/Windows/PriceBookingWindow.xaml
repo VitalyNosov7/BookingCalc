@@ -185,11 +185,63 @@
 							</ComboBox.ItemTemplate>
 						</ComboBox>
 						<Button Content="DB"
-				Command="{Binding OpenWindowsCommands.OpenPriceTargetCategoryWindowCommand}"
-				Width="30"
-				Height="20"
-				Margin="3,3,3,3"/>
+								Command="{Binding OpenWindowsCommands.OpenPriceTargetCategoryWindowCommand}"
+								Width="30"
+								Height="20"
+								Margin="3,3,3,3"/>
 					</StackPanel>
+
+                    <StackPanel Orientation="Vertical">
+
+                        <StackPanel Orientation="Horizontal">
+                            <!--ДАТА НАЧАЛА ПЕРИОДА СТОИМОСТИ БРОНИРОВАНИЯ-->
+                            <StackPanel Orientation="Vertical">
+                                <TextBlock Margin="3,0,0,0" 
+											Width="100" 
+											Height="20" 
+											HorizontalAlignment="Left" 
+											VerticalAlignment="Bottom" 
+											Text="Дата начала периода"/>
+                                <DatePicker Name="StartDatePeriodPrice"
+											Width="100"
+											 HorizontalAlignment="Left" 
+											 SelectedDate="{Binding StartDatePeriodPrice,
+															 UpdateSourceTrigger=PropertyChanged}"/>
+                            </StackPanel>
+
+                            <!--ДАТА ОКОНЧАНИЯ ПЕРИОДА СТОИМОСТИ БРОНИРОВАНИЯ-->
+                            <StackPanel Orientation="Vertical">
+                                <TextBlock Margin="3,0,0,0" 
+											Width="100" 
+											Height="20" 
+											HorizontalAlignment="Left" 
+											VerticalAlignment="Bottom" 
+											Text="Дата выезда"/>
+                                <DatePicker Name="EndDatePeriodPrice"
+											Width="100"
+											 HorizontalAlignment="Left" 
+											 SelectedDate="{Binding EndDatePeriodPrice,
+															UpdateSourceTrigger=PropertyChanged}"/>
+                            </StackPanel>
+                            
+                            
+
+                        </StackPanel>
+                        <!--ДАТА АКТУАЛЬНОСТИ ПРАЙСА-->
+                        <TextBlock Margin="3,0,5,0" 
+									 Width="150" 
+									 Height="20" 
+									 HorizontalAlignment="Left" 
+									 VerticalAlignment="Bottom" 
+									 Text="Дата актуальности прайса"/>
+
+                        <DatePicker Name="PriceEffectiveDate"
+									Width="100"
+									 HorizontalAlignment="Left" 
+									 SelectedDate="{Binding PriceEffectiveDate,
+									  UpdateSourceTrigger=PropertyChanged}"/>
+
+                    </StackPanel>
 
 
 

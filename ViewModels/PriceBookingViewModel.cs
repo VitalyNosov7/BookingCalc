@@ -85,7 +85,7 @@ namespace BookingCalc.ViewModels
 		}
 
 		/// <summary>Дата вступления цены в силу</summary>
-		private DateTime _priceEffectiveDate = default;
+		private DateTime _priceEffectiveDate = DateTime.Now;
 		/// <summary>Дата вступления цены в силу</summary>
 		public DateTime PriceEffectiveDate
 		{
@@ -94,7 +94,7 @@ namespace BookingCalc.ViewModels
 		}
 
 		/// <summary>Дата начала периода стоимости бронирования</summary>
-		private DateTime _startDatePeriodPrice = default;
+		private DateTime _startDatePeriodPrice = DateTime.Now;
 		/// <summary>Дата начала периода стоимости бронирования</summary>
 		public DateTime StartDatePeriodPrice
 		{
@@ -103,16 +103,18 @@ namespace BookingCalc.ViewModels
 		}
 
 		/// <summary>Дата окончания периода стоимости бронирования</summary>
-		private DateTime _endDatePeriodPrice = default;
-		/// <summary>Дата окончания периода стоимости бронирования</summary>
-		public DateTime EndDatePeriodPrice
+		private DateTime _endDatePeriodPrice = new DateTime(DateTime.Today.Year, DateTime.Today.Month, 1)
+        .AddMonths(1)
+        .AddDays(-1);
+        /// <summary>Дата окончания периода стоимости бронирования</summary>
+        public DateTime EndDatePeriodPrice
 		{
 			get { return _endDatePeriodPrice; }
 			set => Set(ref _endDatePeriodPrice, value);
 		}
 
 		/// <summary>Стоимость 1 дня(ночи) бронирования</summary>
-		private Decimal _pricePeriodDay = 999999;
+		private Decimal _pricePeriodDay = default;
 		/// <summary>Стоимость 1 дня(ночи) бронирования</summary>
 		public Decimal PricePeriodDay
 		{

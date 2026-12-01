@@ -98,5 +98,19 @@ namespace BookingCalc.Commands
                   }));
             }
         }
+
+        // Окно для работы с базой данных  
+        private RelayCommand? _openDatabaseServicesWindowCommand;
+        public RelayCommand OpenDatabaseServicesWindowCommand
+        {
+            get
+            {
+                return _openDatabaseServicesWindowCommand ??
+                  (_openDatabaseServicesWindowCommand = new RelayCommand((o) =>
+                  {
+                      _windowManager.ShowOrActivate<DatabaseServicesWindow>();
+                  }));
+            }
+        }
     }
 }

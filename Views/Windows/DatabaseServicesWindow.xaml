@@ -7,6 +7,10 @@
         mc:Ignorable="d"
         Title="DatabaseServicesWindow" Height="450" Width="800">
     <Grid>
-        
+        <Button Content="DB"
+						Command="{Binding BackupDBCommand}"
+						Width="100"
+						Height="20"
+						Margin="3,3,3,3"/>
     </Grid>
 </Window>

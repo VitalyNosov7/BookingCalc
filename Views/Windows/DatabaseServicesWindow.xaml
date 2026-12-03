@@ -26,16 +26,20 @@
                 <StackPanel Orientation="Vertical">
 
                     <TextBox Text="{Binding SelectedPath, Mode=OneWay}" 
-                     VerticalContentAlignment="Center" 
-                     IsReadOnly="True" Width="300" Margin="0,0,10,0"/>
+                             VerticalContentAlignment="Center" 
+                             IsReadOnly="True" Width="300" Margin="3,3,3,3"/>
                     <Button Content="Выбрать папку" 
-                    Command="{Binding SelectFolderCommand}" 
-                    Padding="10,5"/>
+                            Command="{Binding SelectFolderCommand}"
+                            Margin="3,3,3,3"
+                            Padding="10,5"/>
                     <Button Content="Обновить" 
-                    Command="{Binding RefreshFilesCommand}" 
-                    Margin="10,0,0,0" Padding="10,5"/>
-
-
+                            Command="{Binding RefreshFilesCommand}" 
+                            Margin="3,3,3,3"
+                            Padding="10,5"/>
+                    <Button Content="Сохранить" 
+                            Command="{Binding BackupDBCommand}" 
+                            Margin="3,3,3,3"
+                            Padding="10,5"/>
 
                 </StackPanel>
             </Grid>

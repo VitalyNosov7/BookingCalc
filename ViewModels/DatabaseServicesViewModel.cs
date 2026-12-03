@@ -24,7 +24,7 @@ namespace BookingCalc.ViewModels
 
 
         /// <summary>Путь к выбранной папке</summary>
-        private String _selectedPath = String.Empty;
+        private String _selectedPath = @"C:\\Users\\User\\Projects\\BookingCalc\\bin\\Debug\\net10.0-windows\\Backups";
         /// <summary>Путь к выбранной папке</summary>
         public String SelectedPath
         {
@@ -94,6 +94,8 @@ namespace BookingCalc.ViewModels
                       Directory.CreateDirectory(backupFolder); // создаст, если нет
 
                       _backupService.BackupDatabase("databaseBC.db", backupFolder);
+
+                      LoadFiles();
 
                   }));
             }

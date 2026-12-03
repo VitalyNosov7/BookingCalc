@@ -51,7 +51,9 @@
                 <ListView  ItemsSource="{Binding Files}">
                     <ListView.View>
                         <GridView>
-                            <GridViewColumn Header="Имя файла" DisplayMemberBinding="{Binding FileName}" Width="400"/>
+                            <GridViewColumn Header="Имя файла" DisplayMemberBinding="{Binding FileName}" Width="Auto"/>
+                            <GridViewColumn Header="Размер файла" DisplayMemberBinding="{Binding FileSizeBytes}" Width="Auto"/>
+                            <GridViewColumn Header="Время создания" DisplayMemberBinding="{Binding FileLastWriteTime}" Width="Auto"/>
                         </GridView>
                     </ListView.View>
                 </ListView>

@@ -53,7 +53,24 @@ namespace BookingCalc.ViewModels
                   (_selectFolderCommand = new RelayCommand(obj =>
                   {
 
-                      
+                      SelectFolder();
+
+                  }));
+            }
+        }
+
+        // Загрузка файлов из выбранного каталога
+        private RelayCommand? _refreshFilesCommand;
+        // Загрузка файлов из выбранного каталога
+        public RelayCommand RefreshFilesCommand
+        {
+            get
+            {
+                return _refreshFilesCommand ??
+                  (_refreshFilesCommand = new RelayCommand(obj =>
+                  {
+
+                      LoadFiles();
 
                   }));
             }

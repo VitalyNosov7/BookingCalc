@@ -47,7 +47,7 @@
                 <ListView  ItemsSource="{Binding Files}">
                     <ListView.View>
                         <GridView>
-                            <GridViewColumn Header="Имя файла" DisplayMemberBinding="{Binding}" Width="400"/>
+                            <GridViewColumn Header="Имя файла" DisplayMemberBinding="{Binding FileName}" Width="400"/>
                         </GridView>
                     </ListView.View>
                 </ListView>

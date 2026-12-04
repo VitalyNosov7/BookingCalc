@@ -37,7 +37,11 @@
                             Margin="3,3,3,3"
                             Padding="10,5"/>
                     <Button Content="Сохранить" 
-                            Command="{Binding BackupDBCommand}" 
+                            Command="{Binding BackupDataBaseCommand}" 
+                            Margin="3,3,3,3"
+                            Padding="10,5"/>
+                    <Button Content="Восстановить" 
+                            Command="{Binding RestoreDataBaseCommand}" 
                             Margin="3,3,3,3"
                             Padding="10,5"/>
 
@@ -48,7 +52,8 @@
    
 
                 <!-- Список файлов -->
-                <ListView  ItemsSource="{Binding Files}">
+                <ListView  ItemsSource="{Binding FilesCollection}" 
+                           SelectedItem="{Binding SelectedFileBackupDataBase, Mode=TwoWay}">
                     <ListView.View>
                         <GridView>
                             <GridViewColumn Header="Имя файла" DisplayMemberBinding="{Binding FileName}" Width="Auto"/>

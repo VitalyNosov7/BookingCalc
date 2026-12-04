@@ -9,7 +9,7 @@ namespace BookingCalc.DataBase.Services
         /// <summary>Резервное копирование базы данных</summary>
         /// <param name="sourceDbPath">Путь к рабочей базе данных</param>
         /// <param name="backupFolder">Путь к папке, в которой храняться резервные копии</param>
-        public void BackupDatabase(string sourceDbPath, string backupFolder)
+        public void BackupDatabase(String sourceDbPath, String backupFolder)
         {
             string timestamp = DateTime.Now.ToString("yyyyMMdd_HHmmss");
             string backupPath = Path.Combine(backupFolder, $"databaseBC_backup_{timestamp}.db");
@@ -27,7 +27,7 @@ namespace BookingCalc.DataBase.Services
         /// <param name="backupFilePath">Путь к папке, в которой храняться резервные копии</param>
         /// <exception cref="FileNotFoundException"></exception>
         /// <exception cref="InvalidOperationException"></exception>
-        public void RestoreDatabase(string sourceDbPath, string backupFilePath)
+        public void RestoreDatabase(String sourceDbPath, String backupFilePath)
         {
             if (!File.Exists(backupFilePath))
                 throw new FileNotFoundException("Файл бэкапа не найден.", backupFilePath);

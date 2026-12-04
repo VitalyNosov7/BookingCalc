@@ -3,6 +3,7 @@ using BookingCalc.DataBase.Services;
 using BookingCalc.Models;
 using BookingCalc.ViewModels.Base;
 using BookingCalc.Views.Interfaces;
+using Microsoft.Data.Sqlite;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.IO;
@@ -18,6 +19,7 @@ namespace BookingCalc.ViewModels
         public DatabaseServicesViewModel(IDialogService dialogService)
         {
             _dialogService = dialogService;
+            GetListFilesFromFolder();
         }
 
         private readonly IDialogService _dialogService;
@@ -34,13 +36,23 @@ namespace BookingCalc.ViewModels
         }
 
         /// <summary>Коллекция информации о файлах (в выбранной папке)</summary>
-        private ObservableCollection<FileItem> _files = new ObservableCollection<FileItem>();
+        private ObservableCollection<FileItem> _filesCollection = new ObservableCollection<FileItem>();
         /// <summary>Коллекция информации о файлах (в выбранной папке)</summary>
-        public ObservableCollection<FileItem> Files
+        public ObservableCollection<FileItem> FilesCollection
         {
-            get => _files;          
-            set => Set(ref _files, value);
+            get => _filesCollection;          
+            set => Set(ref _filesCollection, value);
         }
+
+        /// <summary>Выбранный Файл бэкапа</summary>
+        private FileItem _selectedFileBackupDataBase = null!;
+        /// <summary>Выбранный Файл бэкапа</summary>
+        public FileItem SelectedFileBackupDataBase
+        {
+            get { return _selectedFileBackupDataBase; }            
+            set => Set(ref _selectedFileBackupDataBase, value);
+        }
+
 
 
         // Выбор папки с бэкапом
@@ -70,35 +82,91 @@ namespace BookingCalc.ViewModels
                 return _refreshFilesCommand ??
                   (_refreshFilesCommand = new RelayCommand(obj =>
                   {
-
-                      LoadFiles();
-
+                      GetListFilesFromFolder();
                   }));
             }
         }
 
-        DatabaseBackupService _backupService = new DatabaseBackupService();
+        DatabaseBackupService backupService = new DatabaseBackupService();
 
         // Бэкап базы данных
-        private RelayCommand? _backupDBCommand;
+        private RelayCommand? _backupDataBaseCommand;
         // Бэкап базы данных
-        public RelayCommand BackupDBCommand
+        public RelayCommand BackupDataBaseCommand
         {
             get
             {
-                return _backupDBCommand ??
-                  (_backupDBCommand = new RelayCommand(obj =>
+                return _backupDataBaseCommand ??
+                  (_backupDataBaseCommand = new RelayCommand(obj =>
                   {
 
                       String appFolder = AppContext.BaseDirectory;
                       String backupFolder = Path.Combine(appFolder, "Backups");
                       Directory.CreateDirectory(backupFolder); // создаст, если нет
 
-                      _backupService.BackupDatabase("databaseBC.db", backupFolder);
+                      backupService.BackupDatabase("databaseBC.db", backupFolder);
 
-                      LoadFiles();
+                      GetListFilesFromFolder();
 
                   }));
+            }
+        }
+
+        // Восстановление базы данных из бэкапа
+        private RelayCommand? _restoreDataBaseCommand;
+        // Восстановление базы данных из бэкапа
+        public RelayCommand RestoreDataBaseCommand
+        {
+            get
+            {
+                return _restoreDataBaseCommand ??
+                  (_restoreDataBaseCommand = new RelayCommand(async obj =>
+                  {
+                      if (SelectedFileBackupDataBase != null)
+                      {
+                          //await RestoreFromBackupAsync($@"{SelectedPath}\{SelectedFileBackupDataBase.FileName}");
+                          MessageBox.Show($@"Выбран файл:{SelectedPath}\{SelectedFileBackupDataBase.FileName}");
+                      }
+                      else 
+                      {
+                          MessageBox.Show("Необходимо выбрать файл базы данных для восстановления");
+                      }                      
+                  }));
+            }
+        }
+
+        public async Task RestoreFromBackupAsync(String backupFilePath)
+        {
+            var result = MessageBox.Show(
+                "Текущая база данных будет заменена данными из бэкапа.\n" +
+                "Текущее состояние будет сохранено как .before_restore.bak.\n\nПродолжить?",
+                "Восстановление БД",
+                MessageBoxButton.YesNo, MessageBoxImage.Warning);
+
+            if (result != MessageBoxResult.Yes) return;
+
+            // Закрыть соединения — важно!
+            SqliteConnection.ClearAllPools();
+            await Task.Delay(200); // дать ОС освободить файловые хэндлы
+
+            String dbPath = Path.Combine(AppContext.BaseDirectory, "databaseBC.db");
+
+            try
+            {
+                backupService.RestoreDatabase(dbPath, backupFilePath);
+                MessageBox.Show("База данных успешно восстановлена. Приложение будет перезапущено.",
+                    "Готово", MessageBoxButton.OK, MessageBoxImage.Information);
+
+                // Перезапуск приложения — самый чистый способ гарантировать,
+                // что все DbContext пересоздадутся поверх восстановленной БД
+                System.Diagnostics.Process.Start(
+                    Environment.ProcessPath!);
+                Application.Current.Shutdown();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Ошибка восстановления: {ex.Message}",
+                    "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -109,30 +177,22 @@ namespace BookingCalc.ViewModels
                  Title = "Выберите папку для отображения файлов",
                  InitialDirectory = Environment.GetFolderPath(Environment.SpecialFolder.Desktop),
                  Multiselect = false
-                 //Description = "Выберите папку для отображения файлов",
-                 //RootFolder = Environment.SpecialFolder.Desktop,
-                 //ShowNewFolderButton = false
              };
 
             // OWNER — это окно (Window), передайте его из View или получите так:
             if (dialog.ShowDialog(Application.Current?.MainWindow) == true)
             {
                 SelectedPath = dialog.FolderName;
-                LoadFiles();
+                GetListFilesFromFolder();
             }
-
-            //if (dialog.ShowDialog() == DialogResult.OK)
-            //{
-            //    SelectedPath = dialog.SelectedPath;
-            //    LoadFiles();
-            //}
         }
 
-        private void LoadFiles()
+        /// <summary>Получение списка файлов из каталога</summary>
+        private void GetListFilesFromFolder()
         {
             if (string.IsNullOrWhiteSpace(SelectedPath) || !Directory.Exists(SelectedPath))
             {
-                Files = new ObservableCollection<FileItem>();
+                FilesCollection = new ObservableCollection<FileItem>();
                 return;
             }
 
@@ -147,7 +207,7 @@ namespace BookingCalc.ViewModels
                 .OrderBy(fi => fi.FileName, StringComparer.OrdinalIgnoreCase)
                 .ToList();
 
-            Files = new ObservableCollection<FileItem>(items);
+            FilesCollection = new ObservableCollection<FileItem>(items);
         }
 
 

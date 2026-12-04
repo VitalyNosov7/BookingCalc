@@ -44,7 +44,7 @@ namespace BookingCalc.DataBase.Services
             }
 
             // 2. Страховочная копия текущей БД
-            string safetyCopy = sourceDbPath + ".before_restore.bak";
+            String safetyCopy = sourceDbPath + ".before_restore.bak";
             if (File.Exists(sourceDbPath))
                 File.Copy(sourceDbPath, safetyCopy, overwrite: true);
 

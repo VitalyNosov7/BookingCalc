@@ -135,6 +135,7 @@ namespace BookingCalc.ViewModels
             }
         }
 
+        // Метод запускает восстановление базы данных из файла
         public async Task RestoreFromBackupAsync(String backupFilePath)
         {
             var result = MessageBox.Show(

@@ -764,6 +764,8 @@ namespace BookingCalc.ViewModels
 
 		private PriceBooking CreateNewPriceBooking()
 		{
+			// TODO: Добавить проверку на null
+
 			PriceBooking createdNewPriceBooking = null!;
 			if (SanatoriumID > 0)
 			{
@@ -789,9 +791,6 @@ namespace BookingCalc.ViewModels
 			}
 
 		}
-
-
-
 
         #endregion КОМАНДЫ\
 

@@ -49,19 +49,17 @@
             </Grid>
 
             <Grid>
-   
-
-                <!-- Список файлов -->
-                <ListView  ItemsSource="{Binding FilesCollection}" 
-                           SelectedItem="{Binding SelectedFileBackupDataBase, Mode=TwoWay}">
-                    <ListView.View>
-                        <GridView>
-                            <GridViewColumn Header="Имя файла" DisplayMemberBinding="{Binding FileName}" Width="Auto"/>
-                            <GridViewColumn Header="Размер файла" DisplayMemberBinding="{Binding FileSizeBytes}" Width="Auto"/>
-                            <GridViewColumn Header="Время создания" DisplayMemberBinding="{Binding FileLastWriteTime}" Width="Auto"/>
-                        </GridView>
-                    </ListView.View>
-                </ListView>
+                <DataGrid ItemsSource="{Binding FilesCollection}" 
+                          SelectedItem="{Binding SelectedFileBackupDataBase, Mode=TwoWay}"
+                          AutoGenerateColumns="False"
+                          CanUserAddRows="False"
+                          IsReadOnly="True" >
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Имя файла" Binding="{Binding FileName}" Width="Auto"/>
+                        <DataGridTextColumn Header="Размер файла" Binding="{Binding FileSizeBytes}" Width="Auto"/>
+                        <DataGridTextColumn Header="Время создания" Binding="{Binding FileLastWriteTime}" Width="Auto"/>                      
+                    </DataGrid.Columns>
+                </DataGrid>
             </Grid>
 
 

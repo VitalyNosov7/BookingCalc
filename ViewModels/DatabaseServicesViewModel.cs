@@ -124,8 +124,8 @@ namespace BookingCalc.ViewModels
                   {
                       if (SelectedFileBackupDataBase != null)
                       {
-                          //await RestoreFromBackupAsync($@"{SelectedPath}\{SelectedFileBackupDataBase.FileName}");
-                          MessageBox.Show($@"Выбран файл:{SelectedPath}\{SelectedFileBackupDataBase.FileName}");
+                          await RestoreFromBackupAsync($@"{SelectedPath}\{SelectedFileBackupDataBase.FileName}");
+                         // MessageBox.Show($@"Выбран файл:{SelectedPath}\{SelectedFileBackupDataBase.FileName}");
                       }
                       else 
                       {

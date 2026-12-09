@@ -762,23 +762,74 @@ namespace BookingCalc.ViewModels
 			}
 		}
 
-		private PriceBooking CreateNewPriceBooking()
+        // Редактирование данных о прайсе бронирования в базе данных
+        private RelayCommand? _editPriceBookingToDBCommand;
+        // Редактирование данных о прайсе бронирования в базе данных
+        public RelayCommand EditPriceBookingToDBCommand
+        {
+            get
+            {
+                return _editPriceBookingToDBCommand ??
+                  (_editPriceBookingToDBCommand = new RelayCommand(obj =>
+                  {
+                      using (ApplicationContext db = new ApplicationContext())
+                      {
+                          if (SelectedSanatorium != null)
+                          {
+                              PriceBooking? selectedPriceBooking = SelectedPriceBooking;
+                              PriceBooking editedPriceBooking = CreateNewPriceBooking();
+                              PriceBooking? foundEditedPriceBooking = db.PriceBookings.Find(selectedPriceBooking.PriceBookingID);
+
+                              if (foundEditedPriceBooking != null)
+                              {
+                                  bool? confirmed = _dialogService.Confirm("Подтверждение редактирования", $"Вы действительно хотите редактировать дынне прайса c ID «{foundEditedPriceBooking.PriceBookingID}» ?");
+
+                                  if (confirmed == true) // Если подтверждаем редактирования
+                                  {
+									  // TODO: Подумать как можно сдклать валидатор
+									  //if (foundEditedSanatorium.SanatoriumName != editedSanatorium.SanatoriumName)
+									  //{ foundEditedSanatorium.SanatoriumName = editedSanatorium.SanatoriumName; }
+									  //if (foundEditedSanatorium.EmailSanatorium != editedSanatorium.EmailSanatorium)
+									  //{ foundEditedSanatorium.EmailSanatorium = editedSanatorium.EmailSanatorium; }
+
+									  if (foundEditedPriceBooking.SanatoriumID != editedPriceBooking.SanatoriumID)
+									  { foundEditedPriceBooking.SanatoriumID = editedPriceBooking.SanatoriumID; }
+
+									  db.SaveChanges();
+
+                                      // TODO: Подумать как еще можно обновлять данные
+                                      ExtractDataPriceBookingFromDBCommand.Execute(null!);
+                                  }
+                                  else { return; } // Если не подтверждаем редактирования
+                              }
+                          }
+                          else
+                          {
+                              MessageBox.Show("Необходимо выбрать прайс из списка");
+                              return;
+                          }
+                      }
+                  }));
+            }
+        }
+
+        private PriceBooking CreateNewPriceBooking()
 		{
 			// TODO: Добавить проверку на null
 
 			PriceBooking createdNewPriceBooking = null!;
-			if (SanatoriumID > 0)
+			if (SelectedSanatorium !=null && SelectedAccommodationType !=null && SelectedPriceTargetCategory != null && SelectedRoomCategory != null && SelectedTarifCategory != null && PricePeriodDay < 0 )
 			{
 				createdNewPriceBooking = new PriceBooking()
 				{
-					SanatoriumID = SelectedSanatorium.SanatoriumID,
+					SanatoriumID = SelectedSanatorium!.SanatoriumID,
 					PriceEffectiveDate = PriceEffectiveDate,
 					StartDatePeriodPrice = StartDatePeriodPrice,
 					EndDatePeriodPrice = EndDatePeriodPrice,
-					AccommodationTypeID = SelectedAccommodationType.AccommodationTypeID,
-					PriceTargetCategoryID = SelectedPriceTargetCategory.PriceTargetCategoryID,
-					RoomCategoryID = SelectedRoomCategory.RoomCategoryID,
-					TarifCategoryID = SelectedTarifCategory.TarifCategoryID,
+					AccommodationTypeID = SelectedAccommodationType!.AccommodationTypeID,
+					PriceTargetCategoryID = SelectedPriceTargetCategory!.PriceTargetCategoryID,
+					RoomCategoryID = SelectedRoomCategory!.RoomCategoryID,
+					TarifCategoryID = SelectedTarifCategory!.TarifCategoryID,
 					PricePeriodDay = PricePeriodDay
 				};
 
@@ -786,7 +837,7 @@ namespace BookingCalc.ViewModels
 			}
 			else
 			{
-				MessageBox.Show("Необходимо выбрать санаторий");
+				MessageBox.Show("Необходимо заполнить поля параметров!");
 				return createdNewPriceBooking; // Тут возвращает null
 			}
 

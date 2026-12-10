@@ -774,7 +774,7 @@ namespace BookingCalc.ViewModels
                   {
                       using (ApplicationContext db = new ApplicationContext())
                       {
-                          if (SelectedSanatorium != null)
+                          if (SelectedSanatorium != null && SelectedAccommodationType != null && SelectedPriceTargetCategory != null && SelectedRoomCategory != null && SelectedTarifCategory != null && PricePeriodDay < 0)
                           {
                               PriceBooking? selectedPriceBooking = SelectedPriceBooking;
                               PriceBooking editedPriceBooking = CreateNewPriceBooking();
@@ -795,7 +795,22 @@ namespace BookingCalc.ViewModels
 									  if (foundEditedPriceBooking.SanatoriumID != editedPriceBooking.SanatoriumID)
 									  { foundEditedPriceBooking.SanatoriumID = editedPriceBooking.SanatoriumID; }
 
-									  db.SaveChanges();
+                                      if (foundEditedPriceBooking.AccommodationTypeID != editedPriceBooking.AccommodationTypeID)
+                                      { foundEditedPriceBooking.AccommodationTypeID = editedPriceBooking.AccommodationTypeID; }
+
+                                      if (foundEditedPriceBooking.PriceTargetCategoryID != editedPriceBooking.PriceTargetCategoryID)
+                                      { foundEditedPriceBooking.PriceTargetCategoryID = editedPriceBooking.PriceTargetCategoryID; }
+
+                                      if (foundEditedPriceBooking.RoomCategoryID != editedPriceBooking.RoomCategoryID)
+                                      { foundEditedPriceBooking.RoomCategoryID = editedPriceBooking.RoomCategoryID; }
+
+                                      if (foundEditedPriceBooking.TarifCategoryID != editedPriceBooking.TarifCategoryID)
+                                      { foundEditedPriceBooking.TarifCategoryID = editedPriceBooking.TarifCategoryID; }
+
+                                      if (foundEditedPriceBooking.PricePeriodDay != editedPriceBooking.PricePeriodDay)
+                                      { foundEditedPriceBooking.PricePeriodDay = editedPriceBooking.PricePeriodDay; }
+
+                                      db.SaveChanges();
 
                                       // TODO: Подумать как еще можно обновлять данные
                                       ExtractDataPriceBookingFromDBCommand.Execute(null!);
@@ -815,9 +830,8 @@ namespace BookingCalc.ViewModels
 
         private PriceBooking CreateNewPriceBooking()
 		{
-			// TODO: Добавить проверку на null
-
 			PriceBooking createdNewPriceBooking = null!;
+
 			if (SelectedSanatorium !=null && SelectedAccommodationType !=null && SelectedPriceTargetCategory != null && SelectedRoomCategory != null && SelectedTarifCategory != null && PricePeriodDay < 0 )
 			{
 				createdNewPriceBooking = new PriceBooking()

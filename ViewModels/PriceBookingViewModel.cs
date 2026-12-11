@@ -68,20 +68,20 @@ namespace BookingCalc.ViewModels
 			{
 				PriceBookingID = SelectedPriceBooking.PriceBookingID;
 				SanatoriumID = SelectedPriceBooking.SanatoriumID;			
-				SelectedSanatorium = GetSanatoriumSanatoriumListFromID(SelectedPriceBooking.SanatoriumID);
-				//CurrentSanatorium = SelectedPriceBooking.CurrentSanatorium;
-				// RoomCategoryName = SelectedRoomCategory.RoomCategoryName;
-			}
+				SelectedSanatorium = GetSanatoriumFromSanatoriumListByID(SelectedPriceBooking.SanatoriumID);
+				SelectedAccommodationType = GetAccommodationTypeFromSanatoriumListByID(SelectedPriceBooking.SanatoriumID);
+                // RoomCategoryName = SelectedRoomCategory.RoomCategoryName;
+            }
 			else
 			{
 				return;
 			}
 		}
 
-        /// <summary>Получить данные санатория из базы данных по ID</summary>
+        /// <summary>Получить данные санатория из списка SanatoriumList по ID</summary>
         /// <param name="sanatoriumID">Идентификатор</param>
         /// <returns>Sanatorium</returns>
-        private Sanatorium GetSanatoriumSanatoriumListFromID(Int32 sanatoriumID)
+        private Sanatorium GetSanatoriumFromSanatoriumListByID(Int32 sanatoriumID)
 		{
             Sanatorium? result = null!;		            
 			Sanatorium? foundSanatorium = SanatoriumList.FirstOrDefault(s => s.SanatoriumID == sanatoriumID);
@@ -90,8 +90,43 @@ namespace BookingCalc.ViewModels
             return result;
 		}
 
-		/// <summary>Идентификатор стоимости бронирования</summary>
-		private Int32 _priceBookingID = default;
+        /// <summary>Получить данные санатория из списка AccommodationTypeList по ID</summary>
+        /// <param name="accommodationTypeID">Идентификатор</param>
+        /// <returns>AccommodationType</returns>
+        private AccommodationType GetAccommodationTypeFromSanatoriumListByID(Int32 accommodationTypeID)
+        {
+            AccommodationType? result = null!;
+            AccommodationType? foundAccommodationType = AccommodationTypeList.FirstOrDefault(a => a.AccommodationTypeID == accommodationTypeID);
+            result = foundAccommodationType!;
+
+            return result;
+        }
+
+        /// <summary>Получить объект из списка по ID</summary>
+        /// <param name="usedIDToSearchForAnObject">Идентификатор</param>
+        /// <returns>Объект</returns>
+        private Object GetObjectFromListByID(Int32 usedIDToSearchForAnObject, Object objectBeingSought, ObservableCollection<T> listObject, String propertyName)
+        {
+            Object? result = null!;
+		
+            objectBeingSought = listObject.FirstOrDefault(a => Equals(GetPropertyValue(a, propertyName), usedIDToSearchForAnObject));
+            result = objectBeingSought!;
+
+            return result;
+        }
+
+
+        /// <summary>Возвращает свойство объекта</summary>
+        /// <param name="targetObject"></param>
+        /// <param name="propertyName"></param>
+        /// <returns>Свойство объекта</returns>
+        private Object? GetPropertyValue(Object targetObject, String propertyName)
+        {
+            return targetObject.GetType().GetProperty(propertyName)?.GetValue(targetObject);
+        }
+
+        /// <summary>Идентификатор стоимости бронирования</summary>
+        private Int32 _priceBookingID = default;
 		/// <summary>Идентификатор стоимости бронирования</summary>
 		public Int32 PriceBookingID
 		{

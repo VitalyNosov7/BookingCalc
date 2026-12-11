@@ -4,6 +4,8 @@ using BookingCalc.Models;
 using BookingCalc.ViewModels.Base;
 using BookingCalc.Views.Interfaces;
 using BookingCalc.Views.Services;
+using Microsoft.EntityFrameworkCore;
+using NPOI.SS.Formula.Functions;
 using System.Collections.ObjectModel;
 using System.Windows;
 
@@ -65,14 +67,27 @@ namespace BookingCalc.ViewModels
 			if (SelectedPriceBooking != null)
 			{
 				PriceBookingID = SelectedPriceBooking.PriceBookingID;
-				SanatoriumID = SelectedPriceBooking.SanatoriumID;
-				CurrentSanatorium = SelectedPriceBooking.CurrentSanatorium;
+				SanatoriumID = SelectedPriceBooking.SanatoriumID;			
+				SelectedSanatorium = GetSanatoriumSanatoriumListFromID(SelectedPriceBooking.SanatoriumID);
+				//CurrentSanatorium = SelectedPriceBooking.CurrentSanatorium;
 				// RoomCategoryName = SelectedRoomCategory.RoomCategoryName;
 			}
 			else
 			{
 				return;
 			}
+		}
+
+        /// <summary>Получить данные санатория из базы данных по ID</summary>
+        /// <param name="sanatoriumID">Идентификатор</param>
+        /// <returns>Sanatorium</returns>
+        private Sanatorium GetSanatoriumSanatoriumListFromID(Int32 sanatoriumID)
+		{
+            Sanatorium? result = null!;		            
+			Sanatorium? foundSanatorium = SanatoriumList.FirstOrDefault(s => s.SanatoriumID == sanatoriumID);
+			result = foundSanatorium!;
+
+            return result;
 		}
 
 		/// <summary>Идентификатор стоимости бронирования</summary>
@@ -169,15 +184,15 @@ namespace BookingCalc.ViewModels
 			set => Set(ref _sanatoriumID, value);
 		}
 
-		// Используется для перебора из списка SanatoriumList
-		/// <summary>Санаторий</summary>
-		private Sanatorium _currentSanatorium = null!;
-		/// <summary>Санаторий</summary>
-		public Sanatorium CurrentSanatorium
-		{
-			get { return _currentSanatorium; }
-			set { _currentSanatorium = value; }
-		}
+		//// Используется для перебора из списка SanatoriumList
+		///// <summary>Санаторий</summary>
+		//private Sanatorium _currentSanatorium = null!;
+		///// <summary>Санаторий</summary>
+		//public Sanatorium CurrentSanatorium
+		//{
+		//	get { return _currentSanatorium; }
+		//	set { _currentSanatorium = value; }
+		//}
 
         // Загрузка списка санаториев из базы данных
         private RelayCommand? _loadingSanatoriumListFromDatabaseCommand;
@@ -326,14 +341,14 @@ namespace BookingCalc.ViewModels
 			set => Set(ref _roomCategoryID, value);
 		}
 
-		/// <summary>Категория номера</summary>
-		private RoomCategory _currentRoomCategory = null!;
-		/// <summary>Категория номера</summary>
-		public RoomCategory CurrentRoomCategory
-		{
-			get { return _currentRoomCategory; }
-			set => Set(ref _currentRoomCategory, value);
-		}
+		///// <summary>Категория номера</summary>
+		//private RoomCategory _currentRoomCategory = null!;
+		///// <summary>Категория номера</summary>
+		//public RoomCategory CurrentRoomCategory
+		//{
+		//	get { return _currentRoomCategory; }
+		//	set => Set(ref _currentRoomCategory, value);
+		//}
 
         // Загрузка списка категорий номеров из базы данных
         private RelayCommand? _loadingRoomCategoryListFromDatabaseCommand;
@@ -392,14 +407,14 @@ namespace BookingCalc.ViewModels
 			set => Set(ref _accommodationTypeID, value);
 		}
 
-		/// <summary>Вид размещения/summary>
-		private AccommodationType _currentAccommodationType = null!;
-		/// <summary>Вид размещения/summary>
-		public AccommodationType CurrentAccommodationType
-		{
-			get { return _currentAccommodationType; }
-			set => Set(ref _currentAccommodationType, value);
-		}
+		///// <summary>Вид размещения/summary>
+		//private AccommodationType _currentAccommodationType = null!;
+		///// <summary>Вид размещения/summary>
+		//public AccommodationType CurrentAccommodationType
+		//{
+		//	get { return _currentAccommodationType; }
+		//	set => Set(ref _currentAccommodationType, value);
+		//}
 
 		/// <summary>Загрузка полного списка видов размещения</summary>
 		private void LoadAccommodationTypeFullList()
@@ -481,14 +496,14 @@ namespace BookingCalc.ViewModels
 			set => Set(ref _tarifCategoryID, value);
 		}
 
-		/// <summary>Категория тарифа</summary>
-		private TarifCategory _currentTarifCategory = null!;
-		/// <summary>Категория тарифа</summary>
-		public TarifCategory CurrentTarifCategory
-		{
-			get { return _currentTarifCategory; }
-			set => Set(ref _currentTarifCategory, value);
-		}
+		///// <summary>Категория тарифа</summary>
+		//private TarifCategory _currentTarifCategory = null!;
+		///// <summary>Категория тарифа</summary>
+		//public TarifCategory CurrentTarifCategory
+		//{
+		//	get { return _currentTarifCategory; }
+		//	set => Set(ref _currentTarifCategory, value);
+		//}
 
 		/// <summary>Загрузка полного списка тарифов</summary>
 		private void LoadTarifCategoryFullList()

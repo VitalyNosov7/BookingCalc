@@ -67,10 +67,17 @@ namespace BookingCalc.ViewModels
 			if (SelectedPriceBooking != null)
 			{
 				PriceBookingID = SelectedPriceBooking.PriceBookingID;
-				SanatoriumID = SelectedPriceBooking.SanatoriumID;			
-				SelectedSanatorium = GetSanatoriumFromSanatoriumListByID(SelectedPriceBooking.SanatoriumID);
-				SelectedAccommodationType = GetAccommodationTypeFromSanatoriumListByID(SelectedPriceBooking.SanatoriumID);
-                // RoomCategoryName = SelectedRoomCategory.RoomCategoryName;
+				SanatoriumID = SelectedPriceBooking.SanatoriumID;           
+                SelectedSanatorium = GetObjectFromListByID(SelectedPriceBooking.SanatoriumID, new Sanatorium(), SanatoriumList, "SanatoriumID");    
+                SelectedAccommodationType = GetObjectFromListByID(SelectedPriceBooking.AccommodationTypeID, new AccommodationType(), AccommodationTypeList, "AccommodationTypeID");
+                SelectedRoomCategory = GetObjectFromListByID(SelectedPriceBooking.RoomCategoryID, new RoomCategory(), RoomCategoryList, "RoomCategoryID");
+                SelectedTarifCategory = GetObjectFromListByID(SelectedPriceBooking.TarifCategoryID, new TarifCategory(), TarifCategoryList, "TarifCategoryID");
+                SelectedPriceTargetCategory = GetObjectFromListByID(SelectedPriceBooking.PriceTargetCategoryID, new PriceTargetCategory(), PriceTargetCategoryList, "PriceTargetCategoryID");
+                PriceEffectiveDate = SelectedPriceBooking.PriceEffectiveDate;
+				StartDatePeriodPrice = SelectedPriceBooking.StartDatePeriodPrice;
+				EndDatePeriodPrice = SelectedPriceBooking.EndDatePeriodPrice;
+				PricePeriodDay = SelectedPriceBooking.PricePeriodDay;
+
             }
 			else
 			{
@@ -78,36 +85,12 @@ namespace BookingCalc.ViewModels
 			}
 		}
 
-        /// <summary>Получить данные санатория из списка SanatoriumList по ID</summary>
-        /// <param name="sanatoriumID">Идентификатор</param>
-        /// <returns>Sanatorium</returns>
-        private Sanatorium GetSanatoriumFromSanatoriumListByID(Int32 sanatoriumID)
-		{
-            Sanatorium? result = null!;		            
-			Sanatorium? foundSanatorium = SanatoriumList.FirstOrDefault(s => s.SanatoriumID == sanatoriumID);
-			result = foundSanatorium!;
-
-            return result;
-		}
-
-        /// <summary>Получить данные санатория из списка AccommodationTypeList по ID</summary>
-        /// <param name="accommodationTypeID">Идентификатор</param>
-        /// <returns>AccommodationType</returns>
-        private AccommodationType GetAccommodationTypeFromSanatoriumListByID(Int32 accommodationTypeID)
-        {
-            AccommodationType? result = null!;
-            AccommodationType? foundAccommodationType = AccommodationTypeList.FirstOrDefault(a => a.AccommodationTypeID == accommodationTypeID);
-            result = foundAccommodationType!;
-
-            return result;
-        }
-
         /// <summary>Получить объект из списка по ID</summary>
         /// <param name="usedIDToSearchForAnObject">Идентификатор</param>
         /// <returns>Объект</returns>
-        private Object GetObjectFromListByID(Int32 usedIDToSearchForAnObject, Object objectBeingSought, ObservableCollection<T> listObject, String propertyName)
+        private T GetObjectFromListByID<T>(Int32 usedIDToSearchForAnObject, T objectBeingSought,  ObservableCollection<T> listObject, String propertyName)
         {
-            Object? result = null!;
+            T? result;
 		
             objectBeingSought = listObject.FirstOrDefault(a => Equals(GetPropertyValue(a, propertyName), usedIDToSearchForAnObject));
             result = objectBeingSought!;
@@ -219,16 +202,6 @@ namespace BookingCalc.ViewModels
 			set => Set(ref _sanatoriumID, value);
 		}
 
-		//// Используется для перебора из списка SanatoriumList
-		///// <summary>Санаторий</summary>
-		//private Sanatorium _currentSanatorium = null!;
-		///// <summary>Санаторий</summary>
-		//public Sanatorium CurrentSanatorium
-		//{
-		//	get { return _currentSanatorium; }
-		//	set { _currentSanatorium = value; }
-		//}
-
         // Загрузка списка санаториев из базы данных
         private RelayCommand? _loadingSanatoriumListFromDatabaseCommand;
         public RelayCommand LoadingSanatoriumListFromDatabaseCommand
@@ -264,49 +237,7 @@ namespace BookingCalc.ViewModels
             }
         }
 
-        //// Получение данных о санаториях из базы данных
-        //private RelayCommand? extractDataSanatoriumFromDBCommand;
-        //// Получение данных о санаториях из базы данных
-        //public RelayCommand ExtractDataSanatoriumFromDBCommand
-        //{
-        //    get
-        //    {
-        //        return extractDataSanatoriumFromDBCommand ??
-        //          (extractDataSanatoriumFromDBCommand = new RelayCommand(obj =>
-        //          {
-        //              using (ApplicationContext db = new ApplicationContext())
-        //              {
-        //                  List<Sanatorium> listSanatoriums = db.Sanatoriums.ToList();
-        //                  SanatoriumList.Clear();
-        //                  foreach (Sanatorium sanatorium in listSanatoriums)
-        //                  {
-        //                      Sanatorium? foundSanatorium = db.Sanatoriums.Find(sanatorium.SanatoriumID);
-        //                      if (foundSanatorium != null)
-        //                      {
-        //                          Sanatorium createdNewSanatorium = new Sanatorium
-        //                          {
-        //                              SanatoriumID = foundSanatorium.SanatoriumID,
-        //                              SanatoriumName = foundSanatorium.SanatoriumName,
-        //                              EmailSanatorium = foundSanatorium.EmailSanatorium
-        //                          };
 
-        //                          SanatoriumList.Add(createdNewSanatorium);
-        //                      }
-        //                      else
-        //                      {
-        //                          MessageBox.Show("Данные о санатории не найдены в базе данных!");
-        //                          return;
-        //                      }
-
-        //                  }
-
-        //                  SelectedSanatorium = null!;
-        //                  ClearPropertyPriceBooking();
-        //              }
-
-        //          }));
-        //    }
-        //}
 
         #endregion САНАТОРИЙ
 
@@ -376,14 +307,6 @@ namespace BookingCalc.ViewModels
 			set => Set(ref _roomCategoryID, value);
 		}
 
-		///// <summary>Категория номера</summary>
-		//private RoomCategory _currentRoomCategory = null!;
-		///// <summary>Категория номера</summary>
-		//public RoomCategory CurrentRoomCategory
-		//{
-		//	get { return _currentRoomCategory; }
-		//	set => Set(ref _currentRoomCategory, value);
-		//}
 
         // Загрузка списка категорий номеров из базы данных
         private RelayCommand? _loadingRoomCategoryListFromDatabaseCommand;
@@ -442,14 +365,6 @@ namespace BookingCalc.ViewModels
 			set => Set(ref _accommodationTypeID, value);
 		}
 
-		///// <summary>Вид размещения/summary>
-		//private AccommodationType _currentAccommodationType = null!;
-		///// <summary>Вид размещения/summary>
-		//public AccommodationType CurrentAccommodationType
-		//{
-		//	get { return _currentAccommodationType; }
-		//	set => Set(ref _currentAccommodationType, value);
-		//}
 
 		/// <summary>Загрузка полного списка видов размещения</summary>
 		private void LoadAccommodationTypeFullList()
@@ -531,14 +446,6 @@ namespace BookingCalc.ViewModels
 			set => Set(ref _tarifCategoryID, value);
 		}
 
-		///// <summary>Категория тарифа</summary>
-		//private TarifCategory _currentTarifCategory = null!;
-		///// <summary>Категория тарифа</summary>
-		//public TarifCategory CurrentTarifCategory
-		//{
-		//	get { return _currentTarifCategory; }
-		//	set => Set(ref _currentTarifCategory, value);
-		//}
 
 		/// <summary>Загрузка полного списка тарифов</summary>
 		private void LoadTarifCategoryFullList()
@@ -736,23 +643,6 @@ namespace BookingCalc.ViewModels
 								  MessageBox.Show("Данные  не найдены в базе данных!");
 								  return;
 							  }
-
-							
-							  //if (foundRoomCategory != null)
-							  //{
-								 // RoomCategory createdNewRoomCategory = new RoomCategory
-								 // {
-									//  RoomCategoryID = foundRoomCategory.RoomCategoryID,
-									//  RoomCategoryName = foundRoomCategory.RoomCategoryName
-								 // };
-								 // priceBooking.CurrentRoomCategory = createdNewRoomCategory;
-								 // PriceBookingList.Add(priceBooking);
-							  //}
-							  //else
-							  //{
-								 // MessageBox.Show("Данные о категории номера не найдены в базе данных!");
-								 // return;
-							  //}
 
 						  }
 

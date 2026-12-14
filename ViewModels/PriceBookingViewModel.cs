@@ -702,7 +702,7 @@ namespace BookingCalc.ViewModels
 				  }));
 			}
 		}
-
+		// TODO : Доработать этот метод СРОЧНО!
         // Редактирование данных о прайсе бронирования в базе данных
         private RelayCommand? _editPriceBookingToDBCommand;
         // Редактирование данных о прайсе бронирования в базе данных

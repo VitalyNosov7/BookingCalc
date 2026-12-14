@@ -83,6 +83,7 @@ namespace BookingCalc.ViewModels
 			{
 				return;
 			}
+
 		}
 
         /// <summary>Получить объект из списка по ID</summary>

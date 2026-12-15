@@ -796,6 +796,51 @@ namespace BookingCalc.ViewModels
 
         }
 
+        // Удаление прайса из базы данных
+        private RelayCommand? _deletePriceBookingToDBCommand;
+        // Удаление прайса из базы данных
+        public RelayCommand DeletePriceBookingToDBCommand
+        {
+            get
+            {
+                return _deletePriceBookingToDBCommand ??
+                  (_deletePriceBookingToDBCommand = new RelayCommand(obj =>
+                  {
+                      using (ApplicationContext db = new ApplicationContext())
+                      {
+                          if (SelectedPriceBooking != null)
+                          {
+                              PriceBooking selectedPriceBooking = SelectedPriceBooking;
+                              PriceBooking? foundDeletedPriceBooking = db.PriceBookings.Find(selectedPriceBooking.PriceBookingID);
+                              if (foundDeletedPriceBooking != null)
+                              {
+                                  bool? confirmed = _dialogService.Confirm("Подтверждение удаления", $"Вы действительно хотите удалить прайс c ID «{foundDeletedPriceBooking.PriceBookingID}»?");
+
+                                  if (confirmed == true) // Если подтверждаем удаление
+                                  {
+                                      db.PriceBookings.Remove(foundDeletedPriceBooking!);
+                                      db.SaveChanges();
+
+                                      // TODO: Подумать как еще можно обновлять данные
+                                      ExtractDataPriceBookingFromDBCommand.Execute(null!);
+                                  }
+                                  else { return; } // Если не подтверждаем удаление
+
+                              }
+
+                          }
+                          else
+                          {
+                              MessageBox.Show("Необходимо выбрать прайс из списка");
+                              return;
+                          }
+
+                      }
+
+                  }));
+            }
+        }
+
         #endregion КОМАНДЫ\
 
         // ================================================================================

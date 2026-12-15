@@ -713,7 +713,7 @@ namespace BookingCalc.ViewModels
                 return _editPriceBookingToDBCommand ??
                   (_editPriceBookingToDBCommand = new RelayCommand(obj =>
                   {
-                      if (SelectedSanatorium != null && SelectedAccommodationType != null && SelectedPriceTargetCategory != null && SelectedRoomCategory != null && SelectedTarifCategory != null && PricePeriodDay >= 0)
+                      if (SelectedSanatorium != null && SelectedAccommodationType != null && SelectedPriceTargetCategory != null && SelectedRoomCategory != null && SelectedTarifCategory != null && PricePeriodDay > 0)
                       {
                           using (ApplicationContext db = new ApplicationContext())
                           {
@@ -771,7 +771,7 @@ namespace BookingCalc.ViewModels
         {
             PriceBooking createdNewPriceBooking = null!;
 
-            if (SelectedSanatorium != null && SelectedAccommodationType != null && SelectedPriceTargetCategory != null && SelectedRoomCategory != null && SelectedTarifCategory != null && PricePeriodDay >= 0)
+            if (SelectedSanatorium != null && SelectedAccommodationType != null && SelectedPriceTargetCategory != null && SelectedRoomCategory != null && SelectedTarifCategory != null && PricePeriodDay > 0)
             {
                 createdNewPriceBooking = new PriceBooking()
                 {
@@ -841,6 +841,24 @@ namespace BookingCalc.ViewModels
             }
         }
 
+        // Снять выделение прайса
+        private RelayCommand? _deselectPriceBookingCommand;
+        // Снять выделение прайса
+        public RelayCommand DeselectPriceBookingCommand
+        {
+            get
+            {
+                return _deselectPriceBookingCommand ??
+                  (_deselectPriceBookingCommand = new RelayCommand(obj =>
+                  {
+
+                      SelectedPriceBooking = null!;
+                      ClearPropertyPriceBooking();
+
+                  }));
+            }
+        }
+
         #endregion КОМАНДЫ\
 
         // ================================================================================
@@ -852,6 +870,12 @@ namespace BookingCalc.ViewModels
         {
             PriceBookingID = default;
             SanatoriumID = default;
+            SelectedSanatorium = null!;
+            SelectedTarifCategory = null!;
+            SelectedRoomCategory = null!;
+            SelectedAccommodationType = null!;
+            SelectedPriceTargetCategory = null!;
+            PricePeriodDay = default!;
         }
 
         /// <summary>Загрузка списков из базы данных</summary>

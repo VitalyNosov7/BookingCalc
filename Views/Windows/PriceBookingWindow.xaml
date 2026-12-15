@@ -13,7 +13,7 @@
 				<Button Margin="3,3,3,3" Command="{Binding AddPriceBookingFromDBCommand}">Добавить</Button>
 				<Button Margin="3,3,3,3" Command ="{Binding EditPriceBookingToDBCommand}">Редактировать</Button>
 				<Button Margin="3,3,3,3" Command="{Binding DeletePriceBookingToDBCommand}">Удалить</Button>
-				<Button Margin="3,3,3,3" Command="{Binding DeselectPriceBookingCommand}">Снять выделение</Button>
+                <Button Margin="3,3,3,3" Command="{Binding DeselectPriceBookingCommand}">Снять выделение</Button>
 				<Button Margin="3,3,3,3" Command="{Binding UpdateDataPriceBookingFromDBCommand}">Обновить данные</Button>
 			</StackPanel>
 		</Grid>

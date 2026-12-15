@@ -137,9 +137,7 @@ namespace BookingCalc.ViewModels
         }
 
         /// <summary>Дата окончания периода стоимости бронирования</summary>
-        private DateTime _endDatePeriodPrice = new DateTime(DateTime.Today.Year, DateTime.Today.Month, 1)
-        .AddMonths(1)
-        .AddDays(-1);
+        private DateTime _endDatePeriodPrice = new DateTime(DateTime.Today.Year, DateTime.Today.Month, 1).AddMonths(1).AddDays(-1);
         /// <summary>Дата окончания периода стоимости бронирования</summary>
         public DateTime EndDatePeriodPrice
         {
@@ -859,6 +857,21 @@ namespace BookingCalc.ViewModels
             }
         }
 
+        // Обновление данных о прайсах из базы данных
+        private RelayCommand? _updateDataPriceBookingFromDBCommand;
+        // Обновление данных о прайсах из базы данных
+        public RelayCommand UpdateDataPriceBookingFromDBCommand
+        {
+            get
+            {
+                return _updateDataPriceBookingFromDBCommand ??
+                  (_updateDataPriceBookingFromDBCommand = new RelayCommand(obj =>
+                  {
+                      ExtractDataPriceBookingFromDBCommand.Execute(null!);
+                  }));
+            }
+        }
+
         #endregion КОМАНДЫ\
 
         // ================================================================================
@@ -875,6 +888,9 @@ namespace BookingCalc.ViewModels
             SelectedRoomCategory = null!;
             SelectedAccommodationType = null!;
             SelectedPriceTargetCategory = null!;
+            PriceEffectiveDate = DateTime.Now;
+            StartDatePeriodPrice = DateTime.Now;
+            EndDatePeriodPrice = new DateTime(DateTime.Today.Year, DateTime.Today.Month, 1).AddMonths(1).AddDays(-1);
             PricePeriodDay = default!;
         }
 

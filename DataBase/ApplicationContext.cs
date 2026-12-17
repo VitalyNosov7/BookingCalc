@@ -1,6 +1,7 @@
 ﻿using BookingCalc.DataBase.ModelConfiguration;
 using BookingCalc.Models;
 using Microsoft.EntityFrameworkCore;
+using System.IO;
 
 namespace BookingCalc.DataBase
 {
@@ -12,7 +13,7 @@ namespace BookingCalc.DataBase
         {
             // Для тестирования создания базы данных. Перед миграцией закомментировать!
            // Database.EnsureDeleted();
-            Database.EnsureCreated();
+           // Database.EnsureCreated();
 
         }
 
@@ -22,11 +23,17 @@ namespace BookingCalc.DataBase
         public DbSet<AccommodationType> AccommodationTypes { get; set; } = null!;
         public DbSet<PriceTargetCategory> PriceTargetCategories { get; set; } = null!;
         public DbSet<RoomCategory> RoomCategories { get; set; } = null!;
+        public DbSet<BookingDiscount> BookingDiscounts { get; set; } = null!;
+        public DbSet<DiscountType> DiscountTyps { get; set; } = null!;
 
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
-            optionsBuilder.UseSqlite("Data Source=databaseBC.db");
+            //optionsBuilder.UseSqlite("Data Source=databaseBC.db");
+
+            var dbPath = Path.Combine(
+            AppDomain.CurrentDomain.BaseDirectory, "databaseBC.db");
+            optionsBuilder.UseSqlite($"Data Source={dbPath}");
         }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
@@ -37,6 +44,8 @@ namespace BookingCalc.DataBase
             modelBuilder.ApplyConfiguration(new RoomCategoryConfiguration());
             modelBuilder.ApplyConfiguration(new SanatoriumConfiguration());
             modelBuilder.ApplyConfiguration(new TarifCategoryConfiguration());
+            modelBuilder.ApplyConfiguration(new BookingDiscountConfiguration());
+            modelBuilder.ApplyConfiguration(new DiscountTypeConfiguration());
         }    
     }
 }

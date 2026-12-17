@@ -214,16 +214,13 @@ namespace BookingCalc.ViewModels
                                       ExtractDataSanatoriumFromDBCommand.Execute(null!);
                                   }
                                   else { return; } // Если не подтверждаем удаление
-
                               }
-
                           }
                           else
                           {
                               MessageBox.Show("Необходимо выбрать санаторий из списка");
                               return;
                           }
-
                       }
 
                   }));
@@ -284,15 +281,12 @@ namespace BookingCalc.ViewModels
             {
                 return;
             }
-
-
         }
 
         private Sanatorium CreateNewSanatorium()
         {
             Sanatorium createdNewSanatorium = new Sanatorium { SanatoriumName = SanatoriumName, EmailSanatorium = EmailSanatorium };
             return createdNewSanatorium;
-        }
-    
+        }    
 }
 }

@@ -4,7 +4,6 @@ using BookingCalc.Models;
 using BookingCalc.ViewModels.Base;
 using BookingCalc.Views.Services;
 using Microsoft.EntityFrameworkCore;
-using NPOI.SS.Formula.Functions;
 using NPOI.SS.UserModel;
 using NPOI.XSSF.UserModel;
 using System.Collections.ObjectModel;
@@ -18,7 +17,7 @@ namespace BookingCalc.ViewModels
     {
         public ApplicationViewModel()
         {
-            //new ApplicationContext(); // TODO: Убрать после добавления миграции БД. 
+          
             LoadingListsFromDatabase();
 
             using (var context = new ApplicationContext())

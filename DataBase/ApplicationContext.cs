@@ -9,13 +9,7 @@ namespace BookingCalc.DataBase
     public class ApplicationContext : DbContext
     {
 
-        public ApplicationContext()
-        {
-            // Для тестирования создания базы данных. Перед миграцией закомментировать!
-           // Database.EnsureDeleted();
-           // Database.EnsureCreated();
-
-        }
+        public ApplicationContext() { }
 
         public DbSet<PriceBooking> PriceBookings { get; set; } = null!;
         public DbSet<Sanatorium> Sanatoriums { get; set; } = null!;
@@ -25,12 +19,11 @@ namespace BookingCalc.DataBase
         public DbSet<RoomCategory> RoomCategories { get; set; } = null!;
         public DbSet<BookingDiscount> BookingDiscounts { get; set; } = null!;
         public DbSet<DiscountType> DiscountTyps { get; set; } = null!;
+        public DbSet<Product> Products { get; set; } = null!;
 
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
-            //optionsBuilder.UseSqlite("Data Source=databaseBC.db");
-
             var dbPath = Path.Combine(
             AppDomain.CurrentDomain.BaseDirectory, "databaseBC.db");
             optionsBuilder.UseSqlite($"Data Source={dbPath}");
@@ -46,6 +39,7 @@ namespace BookingCalc.DataBase
             modelBuilder.ApplyConfiguration(new TarifCategoryConfiguration());
             modelBuilder.ApplyConfiguration(new BookingDiscountConfiguration());
             modelBuilder.ApplyConfiguration(new DiscountTypeConfiguration());
-        }    
+            modelBuilder.ApplyConfiguration(new ProductConfiguration());
+        }
     }
 }

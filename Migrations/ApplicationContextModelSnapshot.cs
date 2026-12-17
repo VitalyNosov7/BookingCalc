@@ -586,6 +586,56 @@ namespace BookingCalc.Migrations
                         });
                 });
 
+            modelBuilder.Entity("BookingCalc.Models.Product", b =>
+                {
+                    b.Property<int>("ProductID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime>("EndDatePeriodPrice")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("ProductName")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<decimal>("ProductPrice")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("StartDatePeriodPrice")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("ProductID");
+
+                    b.ToTable("Products");
+
+                    b.HasData(
+                        new
+                        {
+                            ProductID = 1,
+                            EndDatePeriodPrice = new DateTime(2026, 12, 31, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            ProductName = "Помощь на курорте",
+                            ProductPrice = 2130m,
+                            StartDatePeriodPrice = new DateTime(2026, 9, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            ProductID = 2,
+                            EndDatePeriodPrice = new DateTime(2026, 12, 31, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            ProductName = "Здоровое долголетие",
+                            ProductPrice = 6180m,
+                            StartDatePeriodPrice = new DateTime(2026, 9, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            ProductID = 3,
+                            EndDatePeriodPrice = new DateTime(2026, 12, 31, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            ProductName = "НГ банкет Планета",
+                            ProductPrice = 10500m,
+                            StartDatePeriodPrice = new DateTime(2026, 9, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        });
+                });
+
             modelBuilder.Entity("BookingCalc.Models.RoomCategory", b =>
                 {
                     b.Property<int>("RoomCategoryID")

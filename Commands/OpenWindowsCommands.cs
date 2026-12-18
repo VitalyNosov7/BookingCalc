@@ -112,5 +112,19 @@ namespace BookingCalc.Commands
                   }));
             }
         }
+
+        // Окно для работы с данными Product из базы данных  
+        private RelayCommand? _openProductWindowCommand;
+        public RelayCommand OpenProductWindowCommand
+        {
+            get
+            {
+                return _openProductWindowCommand ??
+                  (_openProductWindowCommand = new RelayCommand((o) =>
+                  {
+                      _windowManager.ShowOrActivate<ProductWindow>();
+                  }));
+            }
+        }
     }
 }

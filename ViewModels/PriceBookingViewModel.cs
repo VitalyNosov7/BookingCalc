@@ -4,8 +4,6 @@ using BookingCalc.Models;
 using BookingCalc.ViewModels.Base;
 using BookingCalc.Views.Interfaces;
 using BookingCalc.Views.Services;
-using Microsoft.EntityFrameworkCore;
-using NPOI.SS.Formula.Functions;
 using System.Collections.ObjectModel;
 using System.Windows;
 
@@ -34,8 +32,6 @@ namespace BookingCalc.ViewModels
         }
 
         #region ПРАЙС БРОНИРОВАНИЯ
-
-
 
 
 

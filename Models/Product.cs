@@ -47,5 +47,14 @@
             get { return _endDatePeriodPrice; }
             set { _endDatePeriodPrice = value; }
         }
+
+        /// <summary>Дата вступления цены в силу</summary>
+        private DateTime _priceEffectiveDate = DateTime.Now;
+        /// <summary>Дата вступления цены в силу</summary>
+        public DateTime PriceEffectiveDate
+        {
+            get { return _priceEffectiveDate; }
+            set { _priceEffectiveDate = value; }
+        }
     }
 }

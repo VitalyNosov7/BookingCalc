@@ -19,12 +19,12 @@ namespace BookingCalc.ViewModels
         private readonly IDialogService _dialogService;
 
         /// <summary>Список санаториев</summary>
-        private ObservableCollection<Sanatorium> _sanatoriums = new ObservableCollection<Sanatorium>();
+        private ObservableCollection<Sanatorium> _sanatoriumList = new ObservableCollection<Sanatorium>();
         /// <summary>Список санаториев</summary>
-        public ObservableCollection<Sanatorium> Sanatoriums
+        public ObservableCollection<Sanatorium> SanatoriumList
         {
-            get { return _sanatoriums; }
-            set => Set(ref _sanatoriums, value);
+            get { return _sanatoriumList; }
+            set => Set(ref _sanatoriumList, value);
         }
 
         /// <summary>Выбранный санаторий</summary>
@@ -81,7 +81,7 @@ namespace BookingCalc.ViewModels
                       using (ApplicationContext db = new ApplicationContext())
                       {
                           List<Sanatorium> listSanatoriums = db.Sanatoriums.ToList();
-                          Sanatoriums.Clear();
+                          SanatoriumList.Clear();
                           foreach (Sanatorium sanatorium in listSanatoriums)
                           {
                               Sanatorium? foundSanatorium = db.Sanatoriums.Find(sanatorium.SanatoriumID);
@@ -94,7 +94,7 @@ namespace BookingCalc.ViewModels
                                       EmailSanatorium = foundSanatorium.EmailSanatorium
                                   };
 
-                                  Sanatoriums.Add(createdNewSanatorium);
+                                  SanatoriumList.Add(createdNewSanatorium);
                               }
                               else
                               {

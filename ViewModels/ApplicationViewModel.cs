@@ -17,7 +17,7 @@ namespace BookingCalc.ViewModels
     {
         public ApplicationViewModel()
         {
-          
+
             LoadingListsFromDatabase();
 
             using (var context = new ApplicationContext())
@@ -677,6 +677,10 @@ namespace BookingCalc.ViewModels
                           var dateStyle = workbook.CreateCellStyle();
                           dateStyle.DataFormat = (short)workbook.CreateDataFormat().GetFormat("dd.MM.yyyy");
 
+                          // Создаём стиль числового формата
+                          var numberStyle = workbook.CreateCellStyle();
+                          numberStyle.DataFormat = workbook.CreateDataFormat().GetFormat("0");
+
                           var headerStyle = workbook.CreateCellStyle();
                           // headerStyle.FillForegroundColor = NPOI.HPSF.HSSFColor.Grey25Percent.Index;
                           // headerStyle.FillPattern = FillPattern.SolidForeground;
@@ -721,7 +725,7 @@ namespace BookingCalc.ViewModels
 
                               var countDaysCell = row.CreateCell(5);
                               countDaysCell.SetCellValue(data[i].CountDays); //  Количество дней бронирования CurrentAccommodationType
-                              countDaysCell.CellStyle = dateStyle;
+                              countDaysCell.CellStyle = numberStyle;
 
                               var accommodationTypeCell = row.CreateCell(6);
                               accommodationTypeCell.SetCellValue(data[i].CurrentAccommodationType.AccommodationTypeName); //  Тип размещения 

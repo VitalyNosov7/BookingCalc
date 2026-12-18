@@ -49,7 +49,7 @@
         }
 
         /// <summary>Дата вступления цены в силу</summary>
-        private DateTime _priceEffectiveDate = DateTime.Now;
+        private DateTime _priceEffectiveDate = default;
         /// <summary>Дата вступления цены в силу</summary>
         public DateTime PriceEffectiveDate
         {

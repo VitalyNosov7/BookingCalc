@@ -617,7 +617,7 @@ namespace BookingCalc.Migrations
                         {
                             ProductID = 1,
                             EndDatePeriodPrice = new DateTime(2026, 12, 31, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            PriceEffectiveDate = new DateTime(2026, 12, 18, 14, 34, 13, 398, DateTimeKind.Local).AddTicks(9307),
+                            PriceEffectiveDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             ProductName = "Помощь на курорте",
                             ProductPrice = 2130m,
                             StartDatePeriodPrice = new DateTime(2026, 9, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
@@ -626,7 +626,7 @@ namespace BookingCalc.Migrations
                         {
                             ProductID = 2,
                             EndDatePeriodPrice = new DateTime(2026, 12, 31, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            PriceEffectiveDate = new DateTime(2026, 12, 18, 14, 34, 13, 400, DateTimeKind.Local).AddTicks(8506),
+                            PriceEffectiveDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             ProductName = "Здоровое долголетие",
                             ProductPrice = 6180m,
                             StartDatePeriodPrice = new DateTime(2026, 9, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
@@ -635,7 +635,7 @@ namespace BookingCalc.Migrations
                         {
                             ProductID = 3,
                             EndDatePeriodPrice = new DateTime(2026, 12, 31, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            PriceEffectiveDate = new DateTime(2026, 12, 18, 14, 34, 13, 400, DateTimeKind.Local).AddTicks(8522),
+                            PriceEffectiveDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             ProductName = "НГ банкет Планета",
                             ProductPrice = 10500m,
                             StartDatePeriodPrice = new DateTime(2026, 9, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)

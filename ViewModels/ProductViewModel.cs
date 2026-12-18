@@ -335,9 +335,9 @@ namespace BookingCalc.ViewModels
             ProductID = default;
             ProductName = String.Empty;
             ProductPrice = default;
-            //PriceEffectiveDate = DateTime.Now;
-            //StartDatePeriodPrice = DateTime.Now;
-            //EndDatePeriodPrice = DateTime.Now;
+            PriceEffectiveDate = default;
+            StartDatePeriodPrice = default;
+            EndDatePeriodPrice = default;
         }
 
 

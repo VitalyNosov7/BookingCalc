@@ -5,12 +5,12 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:BookingCalc.Views.Windows"
         mc:Ignorable="d"
-        Title="ProductWindow" Height="450" Width="800">
+        Title="ProductWindow" Height="450" Width="841">
     <DockPanel LastChildFill="True" Margin="5">
 
         <Grid Name="GridBottom" DockPanel.Dock="Bottom" Background="BlanchedAlmond" Width="Auto" Height="30">
-            <StackPanel Orientation="Horizontal">
-                <Button Margin="3,3,3,3" Command="{Binding AddProductFromDBCommand}">Добавить</Button>
+            <StackPanel Orientation="Horizontal">          
+                <Button Margin="3,3,3,3" Command="{Binding AddProductToDBCommand}">Добавить</Button>
                 <Button Margin="3,3,3,3" Command ="{Binding EditProductToDBCommand}">Редактировать</Button>
                 <Button Margin="3,3,3,3" Command="{Binding DeleteProductToDBCommand}">Удалить</Button>
                 <Button Margin="3,3,3,3" Command="{Binding DeselectProductCommand}">Снять выделение</Button>
@@ -36,7 +36,7 @@
                     <TextBlock>ProductName</TextBlock>
                     <TextBox Margin="3,3,3,3" 
 			                HorizontalAlignment="Left" 
-			                Width="100" 
+			                Width="250" 
 			                Height="20" 
 			                Text="{Binding ProductName}"	>
                     </TextBox>
@@ -99,18 +99,7 @@
 								 SelectedDate="{Binding PriceEffectiveDate,
 								  UpdateSourceTrigger=PropertyChanged}"/>
 
-                        <TextBlock Margin="3,0,5,0" 
-								Width="150" 
-								Height="20" 
-								HorizontalAlignment="Left" 
-								VerticalAlignment="Bottom" 
-								Text="Цена бронирования"/>
-                        <TextBox   Text="{Binding PricePeriodDay, 
-							 UpdateSourceTrigger=PropertyChanged}" 														   
-							 Margin="0,0,0,0"
-							 Width="100"
-							 HorizontalAlignment="Left"
-							 IsEnabled="True"/>
+                      
 
                     </StackPanel>
 
@@ -130,7 +119,7 @@
                         <DataGridTextColumn Header="ActualDate" Binding="{Binding PriceEffectiveDate, StringFormat={}{0:dd.MM.yyyy}}" Width="100"/>
                         <DataGridTextColumn Header="StartDate" Binding="{Binding StartDatePeriodPrice, StringFormat={}{0:dd.MM.yyyy}}" Width="100"/>
                         <DataGridTextColumn Header="EndDate" Binding="{Binding EndDatePeriodPrice, StringFormat={}{0:dd.MM.yyyy}}" Width="100"/>
-                        <DataGridTextColumn Header="PriceForDay" Binding="{Binding PricePeriodDay}" Width="100"/>                      
+                        <DataGridTextColumn Header="PriceForDay" Binding="{Binding ProductPrice}" Width="100"/>                      
                     </DataGrid.Columns>
                 </DataGrid>
             </Grid>

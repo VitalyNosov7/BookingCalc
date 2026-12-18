@@ -13,7 +13,7 @@ namespace BookingCalc.ViewModels
     {
         public ProductViewModel(IDialogService dialogService)
         {
-           // ExtractDataProductFromDBCommand.Execute(null!);
+           ExtractDataProductFromDBCommand.Execute(null!);
             _dialogService = dialogService;
            // LoadingListsFromDatabase();
         }
@@ -295,7 +295,50 @@ namespace BookingCalc.ViewModels
             }
         }
 
+        // Снять выделение товара
+        private RelayCommand? _deselectProductCommand;
+        // Снять выделение товара
+        public RelayCommand DeselectProductCommand
+        {
+            get
+            {
+                return _deselectProductCommand ??
+                  (_deselectProductCommand = new RelayCommand(obj =>
+                  {
 
+                      SelectedProduct = null!;
+                      ClearPropertyProduct();
+
+                  }));
+            }
+        }
+
+        // Обновление данных о товарах из базы данных
+        private RelayCommand? _updateDataProductFromDBCommand;
+        // Обновление данных о товарах из базы данных
+        public RelayCommand UpdateDataProductFromDBCommand
+        {
+            get
+            {
+                return _updateDataProductFromDBCommand ??
+                  (_updateDataProductFromDBCommand = new RelayCommand(obj =>
+                  {
+                      ExtractDataProductFromDBCommand.Execute(null!);
+                  }));
+            }
+        }
+
+
+        /// <summary>Очистить свойства товара</summary>
+        private void ClearPropertyProduct()
+        {          
+            ProductID = default;
+            ProductName = String.Empty;
+            ProductPrice = default;
+            //PriceEffectiveDate = DateTime.Now;
+            //StartDatePeriodPrice = DateTime.Now;
+            //EndDatePeriodPrice = DateTime.Now;
+        }
 
 
         //// Снять выделение прайса

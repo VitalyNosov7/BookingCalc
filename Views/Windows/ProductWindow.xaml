@@ -118,22 +118,19 @@
             </Grid>
 
             <Grid>
-                <DataGrid ItemsSource="{Binding PriceBookingList}" 
-				  SelectedItem="{Binding SelectedPriceBooking, Mode=TwoWay}"
+                <DataGrid ItemsSource="{Binding ProductList}" 
+				  SelectedItem="{Binding SelectedProduct, Mode=TwoWay}"
 				  AutoGenerateColumns="False"
 				  GridLinesVisibility="All"
 				  CanUserAddRows="False"
 				  IsReadOnly="True" >
                     <DataGrid.Columns>
-                        <DataGridTextColumn Header="PBID" Binding="{Binding PriceBookingID}" Width="50"/>
-                        <DataGridTextColumn Header="Sanatorium" Binding="{Binding CurrentSanatorium.SanatoriumName}" Width="100"/>
+                        <DataGridTextColumn Header="PBID" Binding="{Binding ProductID}" Width="50"/>
+                        <DataGridTextColumn Header="PName" Binding="{Binding ProductName}" Width="100"/>
                         <DataGridTextColumn Header="ActualDate" Binding="{Binding PriceEffectiveDate, StringFormat={}{0:dd.MM.yyyy}}" Width="100"/>
                         <DataGridTextColumn Header="StartDate" Binding="{Binding StartDatePeriodPrice, StringFormat={}{0:dd.MM.yyyy}}" Width="100"/>
                         <DataGridTextColumn Header="EndDate" Binding="{Binding EndDatePeriodPrice, StringFormat={}{0:dd.MM.yyyy}}" Width="100"/>
-                        <DataGridTextColumn Header="PriceForDay" Binding="{Binding PricePeriodDay}" Width="100"/>
-                        <DataGridTextColumn Header="RoomCategory" Binding="{Binding CurrentRoomCategory.RoomCategoryName}" Width="100"/>
-                        <DataGridTextColumn Header="AccommodationType" Binding="{Binding CurrentAccommodationType.AccommodationTypeName}" Width="100"/>
-                        <DataGridTextColumn Header="PriceTargetCategory" Binding="{Binding CurrentPriceTargetCategory.PriceTargetCategoryName}" Width="100"/>
+                        <DataGridTextColumn Header="PriceForDay" Binding="{Binding PricePeriodDay}" Width="100"/>                      
                     </DataGrid.Columns>
                 </DataGrid>
             </Grid>

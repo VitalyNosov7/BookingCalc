@@ -7,6 +7,7 @@ using Microsoft.EntityFrameworkCore;
 using NPOI.SS.UserModel;
 using NPOI.XSSF.UserModel;
 using System.Collections.ObjectModel;
+using System.Diagnostics;
 using System.IO;
 using System.Windows;
 
@@ -656,6 +657,40 @@ namespace BookingCalc.ViewModels
 
         #region СОХРАНЕНИЕ В EXCEL
 
+        private Boolean IsFileAvailable(String filePath)
+        {
+            try
+            {
+                using var stream = new FileStream(
+                    filePath,
+                    FileMode.OpenOrCreate,
+                    FileAccess.ReadWrite,
+                    FileShare.None);
+
+                return true;
+            }
+            catch (IOException)
+            {
+                return false;
+            }
+        }
+
+        private void OpenExcel(string filePath)
+        {
+            try
+            {
+                Process.Start(new ProcessStartInfo
+                {
+                    FileName = filePath,
+                    UseShellExecute = true
+                });
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Не удалось открыть Excel: {ex.Message}");
+            }
+        }
+
         // Сохранить в Excel
         private RelayCommand? _saveToExcelCommand;
         public RelayCommand SaveToExcelCommand
@@ -739,10 +774,27 @@ namespace BookingCalc.ViewModels
                               var totalBookingSumCell = row.CreateCell(8);
                               totalBookingSumCell.SetCellValue(Convert.ToDouble(data[i].TotalBookingSum));
 
-                              // Сохранение
-                              using var fs = new FileStream("Result_Calc.xlsx", FileMode.Create, FileAccess.Write);
-                              workbook.Write(fs);
+                              //// Сохранение
+                              //using var fs = new FileStream("Result_Calc.xlsx", FileMode.Create, FileAccess.Write);
+                              //workbook.Write(fs);
                           }
+
+                          String filePath = "Result_Calc.xlsx";
+
+                          if (!IsFileAvailable(filePath))
+                          {
+                              MessageBox.Show("Закройте файл Excel перед сохранением.");
+                              return;
+                          }
+
+                          using var fs = new FileStream(
+                              filePath,
+                              FileMode.Create,
+                              FileAccess.Write);
+
+                          workbook.Write(fs);
+
+                          OpenExcel(filePath);
                       }
 
                   }));

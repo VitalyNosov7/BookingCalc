@@ -25,7 +25,7 @@ namespace BookingCalc.ViewModels
             {
                 var connection = context.Database.GetDbConnection();
 
-                MessageBox.Show(connection.DataSource);
+                // MessageBox.Show(connection.DataSource);
             }
         }
 
@@ -270,14 +270,14 @@ namespace BookingCalc.ViewModels
 
         #region АКТУАЛЬНАЯ ДАТА ПРАЙСА
 
-        /// <summary>Весь список дат актуальности прайсов из базы данных</summary>
-        private List<DateTime> _priceEffectiveDateFullList = new List<DateTime>();
-        /// <summary>Весь список дат актуальности прайсов из базы данных</summary>
-        private List<DateTime> PriceEffectiveDateFullList
-        {
-            get { return _priceEffectiveDateFullList; }
-            set { _priceEffectiveDateFullList = value; }
-        }
+        ///// <summary>Весь список дат актуальности прайсов из базы данных</summary>
+        //private List<DateTime> _priceEffectiveDateFullList = new List<DateTime>();
+        ///// <summary>Весь список дат актуальности прайсов из базы данных</summary>
+        //private List<DateTime> PriceEffectiveDateFullList
+        //{
+        //    get { return _priceEffectiveDateFullList; }
+        //    set { _priceEffectiveDateFullList = value; }
+        //}
 
         /// <summary>Список дат актуальности прайсов из базы данных</summary>
         private ObservableCollection<DateTime> _priceEffectiveDateList = new ObservableCollection<DateTime>();
@@ -437,6 +437,8 @@ namespace BookingCalc.ViewModels
             set => Set(ref _maxIncreaseNumberDays, value);
         }
 
+
+        // TODO: Разобраться, почему получаю не тот результат, который ожидал в расчетах! Выдает не то количество расетов.
         // Количество дней, которые нужно перебрать для бронирования
         public Int32 CountDaysCheckBooking => (EndBookingDateCycle - StartBookingDate).Days;
 
@@ -563,6 +565,8 @@ namespace BookingCalc.ViewModels
         }
 
 
+
+        // TODO: Переработать (почистить) метод
         // Получить расчет бронирования(-ий)
         private void GetCalcBooking()
         {
@@ -583,6 +587,14 @@ namespace BookingCalc.ViewModels
                 // Очищаем список
                 CalcBookings.Clear();
 
+                // TODO: Добавить проверку вводимых дат. Можно ориентироваться на даты, которые были отобраны в выборке
+                BookingRequest request = null!;
+                request = new BookingRequest
+                {
+                    StartDateBookingPeriod = startBookingDate,
+                    EndDateBookingPeriod = endBookingDate
+                };
+
                 // TODO: Разработать механизм получения ID из БД
                 Int32 currentCalcBookingDataID = 1;
 
@@ -591,11 +603,44 @@ namespace BookingCalc.ViewModels
                 {
                     // В этом цикле проходим по периоду с StartBookingDate по EndBookingDate, до тех пор пока StartBookingDate не достигнет значения EndDateBookingCycle, и производим расчет по этому периоду.                     
 
+                    if (MaxIncreaseNumberDays == 0)
+                    {
+                        // TODO: Определить алгоритм по которому будет определяться, по какому прайсу будет вестись расчет(для гостей или санатория)
+                        // Расчет по "ночному" правилу
+                        // BookingSegments = BookingCalculator.CalculateSegmentsDoNighttimeRule(pricePeriodSegments, request);
+
+                        request = new BookingRequest
+                        {
+                            StartDateBookingPeriod = startBookingDate,
+                            EndDateBookingPeriod = endBookingDate
+                        };
+
+                        BookingSegments = BookingCalculator.CalculateSegmentsDoNighttimeRule(filteredPriceBooking, request);
+
+                        //CurrentCalcBookingData = null!;
+                        //CurrentCalcBookingData = new CalcBookingData
+                        //{
+                        //    CalcBookingDataID = currentCalcBookingDataID,
+                        //    PriceEffectiveDate = SelectedPriceEffectiveDate,
+                        //    StartDate = startBookingDate,
+                        //    EndDate = endBookingDate,
+                        //    CurrentSanatorium = SelectedSanatorium,
+                        //    CurrentRoomCategory = SelectedRoomCategory,
+                        //    CurrentAccommodationType = SelectedAccommodationType,
+                        //    CurrentTarifCategory = SelectedTarifCategory,
+                        //    TotalBookingSum = BookingSegments.Sum(p => p.TotalPrice)
+                        //};
+
+                        //CalcBookings.Add(CurrentCalcBookingData);
+                        AddCalcBookingData(currentCalcBookingDataID, SelectedPriceEffectiveDate, startBookingDate, endBookingDate, SelectedSanatorium, SelectedRoomCategory, SelectedAccommodationType, SelectedTarifCategory, BookingSegments.Sum(p => p.TotalPrice));
+                        return;
+                    }
+
                     for (Int32 i = 1; i < MaxIncreaseNumberDays + 1; i++) // Цикл увеличения количества дней бронирования
                     {
 
-                        // TODO: Добавить проверку вводимых дат. Можно ориентироваться на даты, которые были отобраны в выборке
-                        BookingRequest request = null!;
+                        //// TODO: Добавить проверку вводимых дат. Можно ориентироваться на даты, которые были отобраны в выборке
+                        //BookingRequest request = null!;
                         request = new BookingRequest
                         {
                             StartDateBookingPeriod = startBookingDate,
@@ -607,30 +652,24 @@ namespace BookingCalc.ViewModels
                         // BookingSegments = BookingCalculator.CalculateSegmentsDoNighttimeRule(pricePeriodSegments, request);
                         BookingSegments = BookingCalculator.CalculateSegmentsDoNighttimeRule(filteredPriceBooking, request);
 
-                        CurrentCalcBookingData = null!;
-                        CurrentCalcBookingData = new CalcBookingData
-                        {
-                            CalcBookingDataID = currentCalcBookingDataID
-                                                                        ,
-                            PriceEffectiveDate = SelectedPriceEffectiveDate
-                                                                        ,
-                            StartDate = startBookingDate
-                                                                        ,
-                            EndDate = endBookingDate
-                                                                        ,
-                            CurrentSanatorium = SelectedSanatorium
-                                                                        ,
-                            CurrentRoomCategory = SelectedRoomCategory
-                                                                        ,
-                            CurrentAccommodationType = SelectedAccommodationType
-                                                                        ,
-                            CurrentTarifCategory = SelectedTarifCategory
-                                                                        ,
-                            TotalBookingSum = BookingSegments.Sum(p => p.TotalPrice)
-                        };
+                        //CurrentCalcBookingData = null!;
+                        //CurrentCalcBookingData = new CalcBookingData
+                        //{
+                        //    CalcBookingDataID = currentCalcBookingDataID,
+                        //    PriceEffectiveDate = SelectedPriceEffectiveDate,
+                        //    StartDate = startBookingDate,
+                        //    EndDate = endBookingDate,
+                        //    CurrentSanatorium = SelectedSanatorium,
+                        //    CurrentRoomCategory = SelectedRoomCategory,
+                        //    CurrentAccommodationType = SelectedAccommodationType,
+                        //    CurrentTarifCategory = SelectedTarifCategory,
+                        //    TotalBookingSum = BookingSegments.Sum(p => p.TotalPrice)
+                        //};
 
-                        CalcBookings.Add(CurrentCalcBookingData);
+                        //CalcBookings.Add(CurrentCalcBookingData);
 
+
+                        AddCalcBookingData(currentCalcBookingDataID, SelectedPriceEffectiveDate, startBookingDate, endBookingDate, SelectedSanatorium, SelectedRoomCategory, SelectedAccommodationType, SelectedTarifCategory, BookingSegments.Sum(p => p.TotalPrice));
                         // Увеличение значений
                         currentCalcBookingDataID++;
                         endBookingDate = endBookingDate.AddDays(1); // Увеличиваем endBookingDate на 1 день
@@ -639,18 +678,31 @@ namespace BookingCalc.ViewModels
                     endBookingDate = EndBookingDate.AddDays(k); // Увеличиваем EndBookingDate на k дней и обновляем значение переменной endBookingDate
                 }
 
-
-
-                // Тестовое сообщение с суммой текущего бронирования
-                // MessageBox.Show($"Сумма брони {TotalBookingSum}");
-                // MessageBox.Show($"Сумма брони {CurrentCalcBookingData.TotalBookingSum}");
-
             }
             else
             {
                 // TODO: разобраться почему не всегда при не выбранных параметрах не выдает сообщение
                 MessageBox.Show("Не все параметры выбраны!");
             }
+        }
+
+        private void AddCalcBookingData(Int32 calcBookingID, DateTime priceEffectiveDate, DateTime startDate, DateTime endDate, Sanatorium currentSanatorium, RoomCategory currentRoomCategory, AccommodationType currentAccommodationType, TarifCategory currentTarifCategory, Decimal totalBookingSum)
+        {
+            CurrentCalcBookingData = null!;
+            CurrentCalcBookingData = new CalcBookingData
+            {
+                CalcBookingDataID = calcBookingID,
+                PriceEffectiveDate = priceEffectiveDate,
+                StartDate = startDate,
+                EndDate = endDate,
+                CurrentSanatorium = currentSanatorium,
+                CurrentRoomCategory = currentRoomCategory,
+                CurrentAccommodationType = currentAccommodationType,
+                CurrentTarifCategory = currentTarifCategory,
+                TotalBookingSum = totalBookingSum
+            };
+
+            CalcBookings.Add(CurrentCalcBookingData);
         }
         #endregion РАСЧЕТ
 

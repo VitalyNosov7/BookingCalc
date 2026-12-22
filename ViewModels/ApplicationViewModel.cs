@@ -79,14 +79,6 @@ namespace BookingCalc.ViewModels
                   (_loadingSanatoriumListFromDatabaseCommand = new RelayCommand(obj =>
                   {
                       CleanFields();
-                      //PriceBookingList.Clear();
-                      //SanatoriumList.Clear();
-                      //RoomCategoryList.Clear();
-                      //AccommodationTypeList.Clear();
-                      //TarifCategoryList.Clear();
-                      //PriceEffectiveDateList.Clear();
-                      //PriceTargetCategoryList.Clear();
-
                       LoadSanatoriumList();
                   }));
             }
@@ -95,7 +87,6 @@ namespace BookingCalc.ViewModels
         /// <summary>Загрузка списка санаториев</summary>
         private void LoadSanatoriumList()
         {
-
             // Загрузка списка санаториев из базы данных.
             using (ApplicationContext db = new ApplicationContext())
             {
@@ -141,7 +132,6 @@ namespace BookingCalc.ViewModels
         /// <summary>Загрузка списка категорий номеров</summary>
         private void LoadRoomCategoryFullList()
         {
-
             // Загрузка всего списка категорий номеров из базы данных.
             using (ApplicationContext db = new ApplicationContext())
             {
@@ -159,6 +149,23 @@ namespace BookingCalc.ViewModels
             }
             else { return; }
         }
+
+        // Загрузка списка категорий номеров из базы данных
+        private RelayCommand? _loadingRoomCategoryListFromDatabaseCommand;
+        public RelayCommand LoadingRoomCategoryListFromDatabaseCommand
+        {
+            get
+            {
+                return _loadingRoomCategoryListFromDatabaseCommand ??
+                  (_loadingRoomCategoryListFromDatabaseCommand = new RelayCommand(obj =>
+                  {                      
+                      LoadRoomCategoryFullList();
+                      LoadRoomCategoryList();
+                  }));
+            }
+        }
+
+
         #endregion КАТЕГОРИЯ НОМЕРА
 
         #region ВИД РАЗМЕЩЕНИЯ
@@ -193,7 +200,6 @@ namespace BookingCalc.ViewModels
         /// <summary>Загрузка списка видов размещения</summary>
         private void LoadAccommodationTypeFullList()
         {
-
             // Загрузка всего списка видов размещения из базы данных.
             using (ApplicationContext db = new ApplicationContext())
             {
@@ -211,6 +217,21 @@ namespace BookingCalc.ViewModels
                 AccommodationTypeList = new ObservableCollection<AccommodationType>(filteredAccommodationType);
             }
             else { return; }
+        }
+
+        // Загрузка списка видов размещений из базы данных
+        private RelayCommand? _loadingAccommodationTypeListFromDatabaseCommand;
+        public RelayCommand LoadingAccommodationTypeListFromDatabaseCommand
+        {
+            get
+            {
+                return _loadingAccommodationTypeListFromDatabaseCommand ??
+                  (_loadingAccommodationTypeListFromDatabaseCommand = new RelayCommand(obj =>
+                  {
+                      LoadAccommodationTypeFullList();
+                      LoadAccommodationTypeList();
+                  }));
+            }
         }
 
         #endregion ВИД РАЗМЕЩЕНИЯ
@@ -247,7 +268,6 @@ namespace BookingCalc.ViewModels
         /// <summary>Загрузка списка категорий тарифов</summary>
         private void LoadTarifCategoryFullList()
         {
-
             // Загрузка всего списка категорий тарифов из базы данных.
             using (ApplicationContext db = new ApplicationContext())
             {

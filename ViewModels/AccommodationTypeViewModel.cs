@@ -300,8 +300,8 @@ namespace BookingCalc.ViewModels
                                   if (confirmed == true) // Если подтверждаем редактирования
                                   {
                                       // TODO: Подумать как можно сдклать валидатор
-                                      if (foundEditedAccommodationType.AccommodationTypeName != foundEditedAccommodationType.AccommodationTypeName)
-                                      { foundEditedAccommodationType.AccommodationTypeName = foundEditedAccommodationType.AccommodationTypeName; }
+                                      if (foundEditedAccommodationType.AccommodationTypeName != editedAccommodationType.AccommodationTypeName)
+                                      { foundEditedAccommodationType.AccommodationTypeName = editedAccommodationType.AccommodationTypeName; }
 
                                       db.SaveChanges();
 

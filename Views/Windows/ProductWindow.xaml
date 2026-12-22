@@ -110,16 +110,15 @@
                 <DataGrid ItemsSource="{Binding ProductList}" 
 				  SelectedItem="{Binding SelectedProduct, Mode=TwoWay}"
 				  AutoGenerateColumns="False"
-				  GridLinesVisibility="All"
 				  CanUserAddRows="False"
 				  IsReadOnly="True" >
                     <DataGrid.Columns>
-                        <DataGridTextColumn Header="PBID" Binding="{Binding ProductID}" Width="50"/>
-                        <DataGridTextColumn Header="PName" Binding="{Binding ProductName}" Width="100"/>
-                        <DataGridTextColumn Header="ActualDate" Binding="{Binding PriceEffectiveDate, StringFormat={}{0:dd.MM.yyyy}}" Width="100"/>
-                        <DataGridTextColumn Header="StartDate" Binding="{Binding StartDatePeriodPrice, StringFormat={}{0:dd.MM.yyyy}}" Width="100"/>
-                        <DataGridTextColumn Header="EndDate" Binding="{Binding EndDatePeriodPrice, StringFormat={}{0:dd.MM.yyyy}}" Width="100"/>
-                        <DataGridTextColumn Header="PriceForDay" Binding="{Binding ProductPrice}" Width="100"/>                      
+                        <DataGridTextColumn Header="PBID" Binding="{Binding ProductID}" Width="Auto"/>
+                        <DataGridTextColumn Header="PName" Binding="{Binding ProductName}" Width="Auto"/>
+                        <DataGridTextColumn Header="ActualDate" Binding="{Binding PriceEffectiveDate, StringFormat={}{0:dd.MM.yyyy}}" Width="Auto"/>
+                        <DataGridTextColumn Header="StartDate" Binding="{Binding StartDatePeriodPrice, StringFormat={}{0:dd.MM.yyyy}}" Width="Auto"/>
+                        <DataGridTextColumn Header="EndDate" Binding="{Binding EndDatePeriodPrice, StringFormat={}{0:dd.MM.yyyy}}" Width="Auto"/>
+                        <DataGridTextColumn Header="PriceForDay" Binding="{Binding ProductPrice}" Width="Auto"/>                      
                     </DataGrid.Columns>
                 </DataGrid>
             </Grid>

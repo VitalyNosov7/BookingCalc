@@ -49,6 +49,45 @@ namespace BookingCalc.ViewModels
             }
         }
 
+        /// <summary>Заполнить свойства категории тарифа</summary>
+        private void FillPropertyTarifCategory()
+        {
+            if (SelectedTarifCategory != null)
+            {
+                TarifCategoryID = SelectedTarifCategory.TarifCategoryID;
+                SanatoriumID = SelectedTarifCategory.SanatoriumID;
+                SelectedSanatorium = GetObjectFromListByID(SelectedTarifCategory.SanatoriumID, new Sanatorium(), SanatoriumList, "SanatoriumID");
+                TarifCategoryName = SelectedTarifCategory.TarifCategoryName;
+            }
+            else
+            {
+                return;
+            }
+        }
+
+        /// <summary>Получить объект из списка по ID</summary>
+        /// <param name="usedIDToSearchForAnObject">Идентификатор</param>
+        /// <returns>Объект</returns>
+        private T GetObjectFromListByID<T>(Int32 usedIDToSearchForAnObject, T objectBeingSought, ObservableCollection<T> listObject, String propertyName)
+        {
+            T? result;
+
+            objectBeingSought = listObject.FirstOrDefault(a => Equals(GetPropertyValue(a, propertyName), usedIDToSearchForAnObject));
+            result = objectBeingSought!;
+
+            return result;
+        }
+
+
+        /// <summary>Возвращает свойство объекта</summary>
+        /// <param name="targetObject"></param>
+        /// <param name="propertyName"></param>
+        /// <returns>Свойство объекта</returns>
+        private Object? GetPropertyValue(Object targetObject, String propertyName)
+        {
+            return targetObject.GetType().GetProperty(propertyName)?.GetValue(targetObject);
+        }
+
         /// <summary>Список санаториев</summary>
         private ObservableCollection<Sanatorium> _sanatoriumList = new ObservableCollection<Sanatorium>();
         /// <summary>Список санаториев</summary>
@@ -357,34 +396,12 @@ namespace BookingCalc.ViewModels
             }
         }
 
-
-
-
-
-
-
         /// <summary>Очистить свойства категории тарифа</summary>
         private void ClearPropertyTarifCategory()
         {
             TarifCategoryID = default;
             SanatoriumID = default;
             TarifCategoryName = String.Empty;
-        }
-
-        /// <summary>Заполнить свойства категории тарифа</summary>
-        private void FillPropertyTarifCategory()
-        {
-            if (SelectedTarifCategory != null)
-            {
-                TarifCategoryID = SelectedTarifCategory.TarifCategoryID;
-                SanatoriumID = SelectedTarifCategory.SanatoriumID;
-                CurrentSanatorium = SelectedTarifCategory.CurrentSanatorium;
-                TarifCategoryName = SelectedTarifCategory.TarifCategoryName;
-            }
-            else
-            {
-                return;
-            }
         }
 
         private TarifCategory CreateNewTarifCategory()

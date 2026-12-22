@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:BookingCalc.Views.Windows"
         mc:Ignorable="d"
-        Title="SanatoriumWindow" Height="450" Width="600">
+        Title="SanatoriumWindow" Height="450" Width="628">
     <DockPanel LastChildFill="True" Margin="5">
 
 
@@ -54,23 +54,18 @@
             </Grid>
 
             <Grid>
-                <StackPanel Width="Auto"
-					Orientation="Vertical">
 
-                    <DataGrid ItemsSource="{Binding Sanatoriums}" 
+                <DataGrid ItemsSource="{Binding SanatoriumList}" 
                               SelectedItem="{Binding SelectedSanatorium, Mode=TwoWay}"
                               AutoGenerateColumns="False"
-                              GridLinesVisibility="All"
                               CanUserAddRows="False"
-                              IsReadOnly="True"
-                              Height="400">
-                        <DataGrid.Columns>                           
-                            <DataGridTextColumn Header="SanID" Binding="{Binding SanatoriumID}" Width="50"/>
-                            <DataGridTextColumn Header="Sanatorium" Binding="{Binding SanatoriumName}" Width="100"/>
-                            <DataGridTextColumn Header="Email" Binding="{Binding EmailSanatorium}" Width="300"/>
-                        </DataGrid.Columns>
-                    </DataGrid>
-                </StackPanel>
+                              IsReadOnly="True">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="SanID" Binding="{Binding SanatoriumID}" Width="Auto"/>
+                        <DataGridTextColumn Header="Sanatorium" Binding="{Binding SanatoriumName}" Width="Auto"/>
+                        <DataGridTextColumn Header="Email" Binding="{Binding EmailSanatorium}" Width="Auto"/>
+                    </DataGrid.Columns>
+                </DataGrid>
             </Grid>
 
 

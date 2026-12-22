@@ -193,7 +193,7 @@
                                 </ComboBox.ItemTemplate>
                             </ComboBox>
                             <Button Content="DB"
-						            Command="{Binding OpenWindowsCommands.OpenTarifCategoryeWindowCommand}"
+						            Command="{Binding OpenWindowsCommands.OpenTarifCategoryWindowCommand}"
 						            Width="30"
 						            Height="20"
 						            Margin="3,3,3,3"/>
@@ -225,18 +225,9 @@
                                             <TextBlock Text="{Binding StringFormat={}{0:dd.MM.yyyy}}" />
                                         </DataTemplate>
                                     
-                                    <!--<DataTemplate>
-                                        <TextBlock>
-                                            <TextBlock.Text>
-                                                <MultiBinding StringFormat="{}{0}">
-                                                    <Binding Path="PriceEffectiveDateName"/>
-                                                </MultiBinding>
-                                            </TextBlock.Text>
-                                        </TextBlock>
-                                    </DataTemplate>-->
                                 </ComboBox.ItemTemplate>
                             </ComboBox>
-                            <Button Content="DB"
+                            <!--<Button Content="DB"
 	                                Command="{Binding OpenWindowsCommands.OpenTarifCategoryeWindowCommand}"
 	                                Width="30"
 	                                Height="20"
@@ -245,7 +236,7 @@
 	                                Command="{Binding LoadingTarifCategoryListFromDatabaseCommand}"
 	                                Width="30"
 	                                Height="20"
-	                                Margin="3,3,3,3"/>
+	                                Margin="3,3,3,3"/>-->
                         </StackPanel>
 
                         <!--ЦЕЛЕВАЯ КАТЕГОРИЯ ПРАЙСА(для гостей или санатория)-->
@@ -276,7 +267,7 @@
                                 </ComboBox.ItemTemplate>
                             </ComboBox>
                             <Button Content="DB"
-			                        Command="{Binding OpenWindowsCommands.OpenTarifCategoryeWindowCommand}"
+			                        Command="{Binding OpenWindowsCommands.OpenPriceTargetCategoryWindowCommand}"
 			                        Width="30"
 			                        Height="20"
 			                        Margin="3,3,3,3"/>

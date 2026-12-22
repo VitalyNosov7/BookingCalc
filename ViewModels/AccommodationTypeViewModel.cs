@@ -49,6 +49,44 @@ namespace BookingCalc.ViewModels
             }
         }
 
+        /// <summary>Заполнить свойства вида размещения</summary>
+        private void FillPropertyAccommodationType()
+        {
+            if (SelectedAccommodationType != null)
+            {
+                AccommodationTypeID = SelectedAccommodationType.AccommodationTypeID;
+                SanatoriumID = SelectedAccommodationType.SanatoriumID;
+                SelectedSanatorium = GetObjectFromListByID(SelectedAccommodationType.SanatoriumID, new Sanatorium(), SanatoriumList, "SanatoriumID");
+                AccommodationTypeName = SelectedAccommodationType.AccommodationTypeName;
+            }
+            else
+            {
+                return;
+            }
+        }
+
+        /// <summary>Получить объект из списка по ID</summary>
+        /// <param name="usedIDToSearchForAnObject">Идентификатор</param>
+        /// <returns>Объект</returns>
+        private T GetObjectFromListByID<T>(Int32 usedIDToSearchForAnObject, T objectBeingSought, ObservableCollection<T> listObject, String propertyName)
+        {
+            T? result;
+
+            objectBeingSought = listObject.FirstOrDefault(a => Equals(GetPropertyValue(a, propertyName), usedIDToSearchForAnObject));
+            result = objectBeingSought!;
+
+            return result;
+        }
+
+        /// <summary>Возвращает свойство объекта</summary>
+        /// <param name="targetObject"></param>
+        /// <param name="propertyName"></param>
+        /// <returns>Свойство объекта</returns>
+        private Object? GetPropertyValue(Object targetObject, String propertyName)
+        {
+            return targetObject.GetType().GetProperty(propertyName)?.GetValue(targetObject);
+        }
+
         /// <summary>Список санаториев</summary>
         private ObservableCollection<Sanatorium> _sanatoriumList = new ObservableCollection<Sanatorium>();
         /// <summary>Список санаториев</summary>
@@ -95,14 +133,14 @@ namespace BookingCalc.ViewModels
             set => Set(ref _sanatoriumID, value);
         }
 
-        /// <summary>Текущий санаторий</summary>
-        private Sanatorium _currentSanatorium = null!;
-        /// <summary>Текущий санаторий</summary>
-        public Sanatorium CurrentSanatorium
-        {
-            get { return _currentSanatorium; }
-            set => Set(ref _currentSanatorium, value);
-        }
+        ///// <summary>Текущий санаторий</summary>
+        //private Sanatorium _currentSanatorium = null!;
+        ///// <summary>Текущий санаторий</summary>
+        //public Sanatorium CurrentSanatorium
+        //{
+        //    get { return _currentSanatorium; }
+        //    set => Set(ref _currentSanatorium, value);
+        //}
 
         /// <summary>Наименование вида размещения</summary>
         private String _accommodationTypeName = String.Empty;
@@ -383,20 +421,5 @@ namespace BookingCalc.ViewModels
             AccommodationTypeName = String.Empty;
         }
 
-        /// <summary>Заполнить свойства вида размещения</summary>
-        private void FillPropertyAccommodationType()
-        {
-            if (SelectedAccommodationType != null)
-            {
-                AccommodationTypeID = SelectedAccommodationType.AccommodationTypeID;
-                SanatoriumID = SelectedAccommodationType.SanatoriumID;
-                CurrentSanatorium = SelectedAccommodationType.CurrentSanatorium;
-                AccommodationTypeName = SelectedAccommodationType.AccommodationTypeName;
-            }
-            else
-            {
-                return;
-            }
-        }
     }
 }

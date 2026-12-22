@@ -54,23 +54,17 @@
             </Grid>
 
             <Grid>
-                <StackPanel Width="Auto"
-				Orientation="Vertical">
-
                     <DataGrid ItemsSource="{Binding PriceTargetCategoryList}" 
                           SelectedItem="{Binding SelectedPriceTargetCategory, Mode=TwoWay}"
                           AutoGenerateColumns="False"
-                          GridLinesVisibility="All"
                           CanUserAddRows="False"
-                          IsReadOnly="True"
-                          Height="400">
+                          IsReadOnly="True">
                         <DataGrid.Columns>
-                            <DataGridTextColumn Header="ID" Binding="{Binding PriceTargetCategoryID}" Width="50"/>
-                            <DataGridTextColumn Header="Sanatorium" Binding="{Binding PriceTargetCategoryName}" Width="100"/>
-                            <DataGridTextColumn Header="Email" Binding="{Binding PriceTargetCategoryDescription}" Width="300"/>
+                            <DataGridTextColumn Header="ID" Binding="{Binding PriceTargetCategoryID}" Width="Auto"/>
+                        <DataGridTextColumn Header="Sanatorium" Binding="{Binding PriceTargetCategoryName}" Width="Auto"/>
+                        <DataGridTextColumn Header="Descroption" Binding="{Binding PriceTargetCategoryDescription}" Width="Auto"/>
                         </DataGrid.Columns>
-                    </DataGrid>
-                </StackPanel>
+                    </DataGrid>             
             </Grid>
 
 

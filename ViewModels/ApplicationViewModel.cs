@@ -400,7 +400,7 @@ namespace BookingCalc.ViewModels
         #region ДАТЫ БРОНИРОВАНИЯ
 
         /// <summary>Дата начала бронирования</summary>
-        private DateTime _startBookingDate = DateTime.Now;
+        private DateTime _startBookingDate = DateTime.Now.Date;
         /// <summary>Дата начала бронирования</summary>
         public DateTime StartBookingDate
         {
@@ -599,7 +599,7 @@ namespace BookingCalc.ViewModels
                 Int32 currentCalcBookingDataID = 1;
 
                 // Заполняем список расчетов бронирования CalcBookings     
-                for (Int32 k = 1; k < CountDaysCheckBooking; k++) // Цикл перебора дней в периоде для бронирования
+                for (Int32 k = 1; k < CountDaysCheckBooking + 2; k++) // Цикл перебора дней в периоде для бронирования
                 {
                     // В этом цикле проходим по периоду с StartBookingDate по EndBookingDate, до тех пор пока StartBookingDate не достигнет значения EndDateBookingCycle, и производим расчет по этому периоду.                     
 
@@ -617,21 +617,6 @@ namespace BookingCalc.ViewModels
 
                         BookingSegments = BookingCalculator.CalculateSegmentsDoNighttimeRule(filteredPriceBooking, request);
 
-                        //CurrentCalcBookingData = null!;
-                        //CurrentCalcBookingData = new CalcBookingData
-                        //{
-                        //    CalcBookingDataID = currentCalcBookingDataID,
-                        //    PriceEffectiveDate = SelectedPriceEffectiveDate,
-                        //    StartDate = startBookingDate,
-                        //    EndDate = endBookingDate,
-                        //    CurrentSanatorium = SelectedSanatorium,
-                        //    CurrentRoomCategory = SelectedRoomCategory,
-                        //    CurrentAccommodationType = SelectedAccommodationType,
-                        //    CurrentTarifCategory = SelectedTarifCategory,
-                        //    TotalBookingSum = BookingSegments.Sum(p => p.TotalPrice)
-                        //};
-
-                        //CalcBookings.Add(CurrentCalcBookingData);
                         AddCalcBookingData(currentCalcBookingDataID, SelectedPriceEffectiveDate, startBookingDate, endBookingDate, SelectedSanatorium, SelectedRoomCategory, SelectedAccommodationType, SelectedTarifCategory, BookingSegments.Sum(p => p.TotalPrice));
                         return;
                     }
@@ -651,23 +636,6 @@ namespace BookingCalc.ViewModels
                         // Расчет по "ночному" правилу
                         // BookingSegments = BookingCalculator.CalculateSegmentsDoNighttimeRule(pricePeriodSegments, request);
                         BookingSegments = BookingCalculator.CalculateSegmentsDoNighttimeRule(filteredPriceBooking, request);
-
-                        //CurrentCalcBookingData = null!;
-                        //CurrentCalcBookingData = new CalcBookingData
-                        //{
-                        //    CalcBookingDataID = currentCalcBookingDataID,
-                        //    PriceEffectiveDate = SelectedPriceEffectiveDate,
-                        //    StartDate = startBookingDate,
-                        //    EndDate = endBookingDate,
-                        //    CurrentSanatorium = SelectedSanatorium,
-                        //    CurrentRoomCategory = SelectedRoomCategory,
-                        //    CurrentAccommodationType = SelectedAccommodationType,
-                        //    CurrentTarifCategory = SelectedTarifCategory,
-                        //    TotalBookingSum = BookingSegments.Sum(p => p.TotalPrice)
-                        //};
-
-                        //CalcBookings.Add(CurrentCalcBookingData);
-
 
                         AddCalcBookingData(currentCalcBookingDataID, SelectedPriceEffectiveDate, startBookingDate, endBookingDate, SelectedSanatorium, SelectedRoomCategory, SelectedAccommodationType, SelectedTarifCategory, BookingSegments.Sum(p => p.TotalPrice));
                         // Увеличение значений

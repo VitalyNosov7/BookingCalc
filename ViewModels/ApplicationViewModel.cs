@@ -16,6 +16,7 @@ namespace BookingCalc.ViewModels
     /// <summary>Модель-Представление главного окна</summary>
     public class ApplicationViewModel : ViewModelBase
     {
+
         public ApplicationViewModel()
         {
 
